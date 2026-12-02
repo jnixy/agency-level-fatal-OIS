@@ -10,7 +10,9 @@
 #
 # Inputs:   raw files described in data/README.md (the LEAIC must be
 #           downloaded from ICPSR separately)
-# Outputs:  data/clean/, output/ (see each script's header)
+# Outputs:  data/clean/, output/ (see each script's header), and
+#           output/session_info.txt (R and package versions; dated, so it
+#           changes on every run)
 #
 # Usage (from the project root):  Rscript scripts/00_run_all.R
 # Runtime: ~1 min
@@ -27,3 +29,13 @@ for (s in steps) {
   message("== ", s)
   source(here("scripts", s), local = new.env())
 }
+
+# Record the R and package versions behind these outputs (survey and fixest
+# defaults have changed across versions)
+pkgs <- c("tidyverse", "here", "janitor", "digest", "scales", "fixest", "patchwork",
+          "survey", "sf", "usmap", "ggrepel")
+writeLines(c(paste("Pipeline run:", format(Sys.time(), "%Y-%m-%d")), R.version.string,
+             sprintf("%s %s", pkgs, vapply(pkgs, \(p) if (requireNamespace(p, quietly = TRUE))
+               as.character(packageVersion(p)) else "not installed", "")),
+             "", capture.output(sessionInfo())),
+           here("output", "session_info.txt"))

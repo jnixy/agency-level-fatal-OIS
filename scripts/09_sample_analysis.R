@@ -55,6 +55,16 @@
 #   - sample_homicide_check.csv    -- deaths per SHR homicide by era (not pre-registered)
 #   - sample_capture_recapture.csv -- two-list estimates by agency (not pre-registered)
 #   - sample_capture_recapture_matches.csv -- each SHR victim's match decision
+#   - sample_ratio_of_sums.csv     -- ratio of design-weighted sums of deaths per
+#     year, beside the Poisson pooled ratio (not pre-registered)
+#   - sample_undercount_stress.csv -- estimates with missed early deaths added,
+#     or a common early recall applied, plus the tipping point (not pre-registered)
+#   - sample_tipping_points.csv -- typical-agency tipping points under three
+#     error models for missed early deaths (not pre-registered)
+#   - sample_recent_sources.csv    -- hand-built vs. WaPo recent counts by agency
+#
+# Also reads (2026-12-02): data/raw/wapo/fatal-police-shootings-data.csv (for
+# multi-agency crediting) and data/crosswalks/nix_nonwapo_sources.csv.
 #
 # Runtime: ~1 min (reading the SHR .rds)
 # ==============================================================================
@@ -72,6 +82,13 @@ dir.create(tab_dir, recursive = TRUE, showWarnings = FALSE)
 SHR_PATH         <- here("data", "raw", "shr", "shr_1976_2024.rds")
 SHR_SHA256       <- "fa7569f31451cec5703e0031b89931ac73bd38d5fc127b4f19e4199fc0454c4a"
 LEAIC_PATH       <- here("data", "raw", "35158-0001-Data.rda")
+LEAIC_SHA256     <- "5393f91e09f1d005b73f0a39a16520cf400f11092c8303ad46224d165b5cf0d8"
+WAPO_PATH        <- here("data", "raw", "wapo", "fatal-police-shootings-data.csv")
+NONWAPO_PATH     <- here("data", "crosswalks", "nix_nonwapo_sources.csv")
+STRESS_ADD       <- c(0.5, 1, 1.5, 2, 3)   # missed early deaths added to every agency
+STRESS_RECALL    <- c(0.9, 0.8, 0.7)       # early recall applied to every agency
+TIP_MAX          <- 5                      # tipping-point search: most deaths added per agency
+TIP_TOL          <- 1e-4
 EARLY_ERA        <- 1970:1994   # years before 1985 come only from existing series
 RECENT_ERA       <- 2015:2025
 POP_EARLY_YEARS  <- 1985:1994
@@ -149,6 +166,11 @@ shr_counts <- read_csv(here("data", "clean", "shr_agency_year.csv"), show_col_ty
 early_cases <- read_csv(here("data", "historical", "early_cases.csv"),
                         col_types = cols(year = "i", month = "i", day = "i", age = "i",
                                          .default = "c"))
+if (!file.exists(LEAIC_PATH)) {
+  stop("LEAIC file not found at data/raw/35158-0001-Data.rda. ",
+       "See data/README.md for where to download it.")
+}
+check_sha256(LEAIC_PATH, LEAIC_SHA256, strict = FALSE)
 leaic_env <- new.env()
 load(LEAIC_PATH, envir = leaic_env)
 leaic <- get(ls(leaic_env)[1], envir = leaic_env) |>
@@ -429,7 +451,13 @@ design_df <- function(wide, fpc = FALSE) {
 #' agency-era totals (the same estimate as on agency-years, since agency and
 #' era totals are sufficient). Variance by linearization, clustered on agency
 #' within strata; CI from t on the design df. All-zero agencies carry no
-#' information, so they are left out of the fit; the df still counts them.
+#' information about the ratio, so the fit runs over the domain of agencies
+#' with any death; as in fit_typical, they stay in the design (with zero
+#' scores) so the stratum variances and the df count them.
+#'
+#' With unequal era lengths this is NOT the ratio of design-weighted sums of
+#' deaths per year (see fit_sums): it weights each agency's ratio by roughly
+#' w * y0 * T1 / (T0 + exp(b) * T1), which grows with the early era's length.
 #' @param rate TRUE for deaths per 100,000 (population in the offset)
 #' @param fpc TRUE to treat each stratum as sampled without replacement from
 #'   its pool (certainty agencies then contribute no variance)
@@ -439,24 +467,49 @@ fit_pooled <- function(wide, rate = FALSE, fpc = FALSE) {
   wide <- add_design_cols(wide)
   df <- design_df(wide, fpc)
   # The fixed effects need at least one death per agency, so the fit runs on
-  # informative agencies only; their linearization variance is unchanged by
-  # agencies that contribute zero scores
+  # the domain of informative agencies (subset() keeps the rest in the design)
   long <- wide |>
-    filter(informative) |>
-    select(agency_id, stratum, w, fpc_n, deaths_early, deaths_recent, years_early,
-           years_recent, pop_early, pop_recent) |>
+    select(agency_id, stratum, w, fpc_n, informative, deaths_early, deaths_recent,
+           years_early, years_recent, pop_early, pop_recent) |>
     pivot_longer(c(deaths_early, deaths_recent, years_early, years_recent, pop_early, pop_recent),
                  names_to = c(".value", "era"), names_sep = "_") |>
     mutate(recent = as.integer(era == "recent"),
            off = log(years * if (rate) pop / PER else 1))
   des <- svydesign(ids = ~agency_id, strata = ~stratum, weights = ~w, data = long,
-                   fpc = if (fpc) ~fpc_n else NULL)
+                   fpc = if (fpc) ~fpc_n else NULL) |>
+    subset(informative)
   m <- svyglm(deaths ~ recent + factor(agency_id) + offset(off), design = des,
               family = quasipoisson())
   b <- coef(m)[["recent"]]
   se <- SE(m)[["recent"]]
   tibble(estimand = "pooled", measure = if (rate) "rate" else "count",
-         agencies = n_distinct(long$agency_id), est = exp(b),
+         agencies = sum(wide$informative), est = exp(b),
+         ci_lo = exp(b - qt(CI_Q, df) * se), ci_hi = exp(b + qt(CI_Q, df) * se), df = df)
+}
+
+#' Ratio of design-weighted sums: the sum over agencies of recent deaths per
+#' year divided by the same sum for the early era (in rates, each era's sum is
+#' also divided by that era's design-weighted population). Not pre-registered
+#' as an estimator; it is the quantity the protocol's wording of the pooled
+#' ratio describes, and it equals the Poisson estimate only when every agency
+#' has the same ratio of recent to early exposure. Estimated over the domain
+#' of informative agencies, by linearization of the log ratio.
+#' @return tibble(estimand = "pooled (ratio of sums)", measure, agencies, est, ci_lo, ci_hi, df)
+fit_sums <- function(wide, rate = FALSE, fpc = FALSE) {
+  if (rate) wide <- wide |> filter(!is.na(pop_early), !is.na(pop_recent))
+  wide <- add_design_cols(wide) |>
+    mutate(a = deaths_recent / years_recent, b = deaths_early / years_early)
+  des <- svydesign(ids = ~1, strata = ~stratum, weights = ~w, data = wide,
+                   fpc = if (fpc) ~fpc_n else NULL) |>
+    subset(informative)
+  tot <- svytotal(if (rate) ~a + b + pop_recent + pop_early else ~a + b, des)
+  lr <- svycontrast(tot, if (rate) quote(log(a) - log(b) - log(pop_recent) + log(pop_early))
+                         else quote(log(a) - log(b)))
+  b <- coef(lr)[[1]]
+  se <- SE(lr)[[1]]
+  df <- design_df(wide, fpc)
+  tibble(estimand = "pooled (ratio of sums)", measure = if (rate) "rate" else "count",
+         agencies = sum(wide$informative), est = exp(b),
          ci_lo = exp(b - qt(CI_Q, df) * se), ci_hi = exp(b + qt(CI_Q, df) * se), df = df)
 }
 
@@ -734,6 +787,86 @@ homicide_check <- hom_wide |>
   mutate(per_100_murders_early = 100 * deaths_early / murders_early,
          per_100_murders_recent = 100 * deaths_recent / murders_recent)
 
+# Recent-era sources (added 2026-12-02; not pre-registered). Where a hand-built
+# count exists for 2015-22 it is used in preference to WaPo (07). Record, for
+# the entered agencies, which source each recent year uses and where a
+# hand-built count differs from WaPo's, and whether a documented non-WaPo
+# source (nix_nonwapo_sources.csv) explains the difference.
+nonwapo <- read_csv(NONWAPO_PATH, show_col_types = FALSE) |>
+  mutate(key = toupper(str_squish(key)))
+stopifnot(!anyDuplicated(nonwapo[c("scope", "key")]),
+          !anyDuplicated(panel[c("agency_id", "year")]),
+          # agency-scope keys must be panel agency IDs, or the join silently misses
+          all(nonwapo$key[nonwapo$scope == "agency"] %in% panel$agency_id))
+recent_src <- drawn_rows |>
+  filter(agency_id %in% entered$agency_id, era == "recent", !is.na(year)) |>
+  left_join(panel |> select(agency_id, year, n_wapo), by = c("agency_id", "year")) |>
+  left_join(nonwapo |> filter(scope == "agency") |>
+              transmute(agency_id = key, nw_first = first, nw_last = last, nw_source = source),
+            by = "agency_id") |>
+  left_join(nonwapo |> filter(scope == "state") |>
+              transmute(state = key, st_first = first, st_last = last, st_source = source),
+            by = "state") |>
+  mutate(documented = case_when(
+    src == "hand-built" & !is.na(nw_source) & year >= nw_first & year <= nw_last ~ nw_source,
+    src == "hand-built" & !is.na(st_source) & year >= st_first & year <= st_last ~ st_source))
+stopifnot(all(recent_src$src %in% c("hand-built", "WaPo", "MPV")))
+recent_sources <- recent_src |>
+  filter(src == "hand-built", !is.na(n_wapo)) |>
+  group_by(agency_id) |>
+  summarise(hand_built_years = n(), differ_years = sum(y != n_wapo),
+            hand_built_deaths = sum(y), wapo_deaths = sum(n_wapo),
+            documented_source = paste(unique(na.omit(documented)), collapse = "; "),
+            .groups = "drop") |>
+  left_join(entered |> select(agency_id, label, stratum), by = "agency_id") |>
+  arrange(desc(differ_years > 0), desc(abs(hand_built_deaths - wapo_deaths)))
+
+# Not pre-registered (added 2026-12-02): WaPo for every 2015-24 year it covers,
+# in place of the hand-built counts, so the recent era has one source (MPV
+# on-duty still fills 2025). Years WaPo does not cover keep their count.
+WAPO_RUN <- "Recent era from WaPo throughout 2015-24 (not pre-registered)"
+wapo_rows <- drawn_rows |>
+  left_join(panel |> select(agency_id, year, n_wapo), by = c("agency_id", "year")) |>
+  mutate(y = if_else(era == "recent" & src == "hand-built" & year %in% WAPO_YEARS & !is.na(n_wapo),
+                     n_wapo, y)) |>
+  select(-n_wapo)
+
+# Not pre-registered (added 2026-12-02): the early rule credits a death only to
+# agencies whose officer fired; WaPo credits it to every agency listed. Here a
+# WaPo death listing k agencies counts 1/k for each, in WaPo-sourced recent
+# years (hand-built years mostly copy WaPo but carry no incident list). k counts
+# every agency WaPo lists, including those with no ORI (e.g., federal task
+# forces); WaPo IDs that share a primary ORI count once.
+wapo_inc <- read_csv(WAPO_PATH, col_types = cols(.default = "c"))
+wapo_ids <- read_csv(here("data", "clean", "wapo_agency_oris.csv"),
+                     col_types = cols(.default = "c")) |>
+  distinct(wapo_id, primary_ori7)
+stopifnot(!anyDuplicated(wapo_ids$wapo_id))
+inc_agency <- wapo_inc |>
+  filter(!is.na(agency_ids)) |>
+  transmute(id, year = as.integer(str_sub(date, 1, 4)), wapo_id = agency_ids) |>
+  separate_longer_delim(wapo_id, ";") |>
+  mutate(wapo_id = str_squish(wapo_id)) |>
+  left_join(wapo_ids, by = "wapo_id") |>
+  mutate(agency_id = coalesce(primary_ori7, paste0("wapo:", wapo_id))) |>
+  distinct(id, year, agency_id) |>
+  add_count(id, name = "k")
+multi_credit <- inc_agency |>
+  filter(agency_id %in% entered$agency_id) |>
+  group_by(agency_id, year) |>
+  summarise(n_full = n(), n_frac = sum(1 / k), n_multi = sum(k > 1), .groups = "drop")
+FRAC_RUN <- "Multi-agency WaPo deaths credited 1/k to each agency (not pre-registered)"
+frac_rows <- drawn_rows |>
+  left_join(multi_credit, by = c("agency_id", "year")) |>
+  mutate(y = if_else(era == "recent" & src == "WaPo" & !is.na(n_full), y - (n_full - n_frac), y)) |>
+  select(-n_full, -n_frac, -n_multi)
+stopifnot(all(frac_rows$y >= 0))
+multi_summary <- multi_credit |>
+  left_join(entered |> select(agency_id, stratum), by = "agency_id") |>
+  summarise(deaths = sum(n_full), multi = sum(n_multi),
+            multi_certainty = sum(n_multi[stratum == "certainty"]),
+            deaths_certainty = sum(n_full[stratum == "certainty"]))
+
 estimates <- bind_rows(
   estimates_main,
   fit_all(build_wide(drawn_rows |> mutate(y = shr_bound(y, n_shr, newspaper)), drawn_agencies),
@@ -753,10 +886,87 @@ estimates <- bind_rows(
   fit_all(window_wide, "Early era 1985-94 only (not pre-registered)"),
   fit_all(build_wide(cr_rows, drawn_agencies), CR_RUN),
   # Only the "rate" fits are per homicide; the count fits repeat the main question
-  fit_all(hom_wide, HOM_RUN) |> filter(measure == "rate") |> mutate(measure = "per homicide")
+  fit_all(hom_wide, HOM_RUN) |> filter(measure == "rate") |> mutate(measure = "per homicide"),
+  fit_all(build_wide(wapo_rows, drawn_agencies), WAPO_RUN),
+  fit_all(build_wide(frac_rows, drawn_agencies), FRAC_RUN)
 ) |>
   # The zero-handling runs change only the typical-agency estimate
   filter(!(str_starts(run, "Typical agency") & estimand == "pooled"))
+
+# The ratio of design-weighted sums of deaths per year, beside the
+# pre-registered Poisson, for the runs the manuscript discusses (added
+# 2026-12-02; not pre-registered)
+sums_runs <- list("Main" = main_wide,
+                  "Excluding the 4 largest departments" = main_wide |> filter(!agency_id %in% largest),
+                  "Early era 1985-94 only (not pre-registered)" = window_wide)
+ratio_of_sums <- imap_dfr(sums_runs, \(wide, run) {
+  wide <- wide |> filter(status == "entered")
+  bind_rows(fit_sums(wide), fit_sums(wide, rate = TRUE)) |> mutate(run = run, .before = 1)
+})
+stopifnot(all(is.finite(as.matrix(ratio_of_sums[c("est", "ci_lo", "ci_hi")]))))
+# Correctness check: with equal weights, fit_sums is the plain ratio of summed
+# per-year deaths over informative agencies
+eq <- entered |> filter(deaths_early + deaths_recent > 0)
+stopifnot(abs(fit_sums(entered |> mutate(w = 1))$est -
+                sum(eq$deaths_recent / eq$years_recent) / sum(eq$deaths_early / eq$years_early)) < CHECK_TOL)
+
+# Stress test for early undercounts (added 2026-12-02; not pre-registered).
+# Early counts are floors. Two error models, applied to every agency with any
+# death (the analytic domain does not change): (a) a fixed number of missed
+# deaths added to each agency's early era, whatever its length or size;
+# (b) a common early recall, so each early count is divided by it. The
+# tipping point is the number of added deaths at which the typical-agency
+# ratio's lower 95% bound reaches 1.
+# The two models are run separately (add with recall = 1, or recall with add = 0)
+# Two variants of (a), added 2026-12-02 (not pre-registered), enter only the
+# tipping points (tip_alt): scope = "all" also gives the missed deaths to the
+# entered agencies with no death in either era, which then join the domain as
+# declines; per = "decade" adds `add` missed deaths per 10 years of early era,
+# since newspaper misses plausibly scale with the years searched.
+stress_wide <- function(add = 0, recall = 1, scope = "informative", per = "agency") {
+  main_wide |>
+    mutate(hit = status == "entered" & (scope == "all" | deaths_early + deaths_recent > 0),
+           k = if (per == "decade") add * years_early / 10 else add,
+           deaths_early = if_else(hit, deaths_early / recall + k, deaths_early)) |>
+    select(-hit, -k)
+}
+stress <- bind_rows(
+  map_dfr(c(0, STRESS_ADD), \(k) fit_all(stress_wide(add = k), "added") |> mutate(add = k, recall = 1)),
+  map_dfr(STRESS_RECALL, \(r) fit_all(stress_wide(recall = r), "recall") |> mutate(add = 0, recall = r))
+) |>
+  select(-run)
+#' Tipping point: added deaths at which the typical-agency lower bound reaches 1.
+#' The search starts just above 0 because with scope = "all" any k > 0 moves the
+#' all-zero agencies into the domain (a jump at 0 from the continuity correction).
+find_tip <- function(m, scope = "informative", per = "agency") {
+  lo_at <- function(k) {
+    w <- stress_wide(add = k, scope = scope, per = per) |> filter(status == "entered")
+    fit_typical(w, rate = m == "rate")$ci_lo - 1
+  }
+  # NA if the lower bound already includes 1, or still excludes it at TIP_MAX
+  if (lo_at(TIP_TOL) <= 0 || lo_at(TIP_MAX) > 0) NA_real_ else
+    uniroot(lo_at, c(TIP_TOL, TIP_MAX), tol = TIP_TOL)$root
+}
+tip <- map_dfr(c("count", "rate"), \(m)
+  tibble(estimand = "typical agency", measure = m, tipping_add = find_tip(m)))
+stopifnot(!anyNA(tip$tipping_add))
+tip_alt <- tidyr::expand_grid(
+  model = c("per agency", "per agency, all-zero agencies included", "per decade of early era"),
+  measure = c("count", "rate")) |>
+  mutate(tipping_add = map2_dbl(model, measure, \(mod, m) switch(mod,
+    "per agency" = find_tip(m),
+    "per agency, all-zero agencies included" = find_tip(m, scope = "all"),
+    "per decade of early era" = find_tip(m, per = "decade"))))
+stopifnot(!anyNA(tip_alt$tipping_add),
+          all(abs(tip_alt$tipping_add[tip_alt$model == "per agency"] - tip$tipping_add) < 1e-9))
+stopifnot(all(abs(stress$est[stress$add == 0 & stress$recall == 1] -
+                    estimates_main$est[match(paste(stress$estimand, stress$measure)[stress$add == 0 & stress$recall == 1],
+                                             paste(estimates_main$estimand, estimates_main$measure))]) < 1e-9))
+
+# Each agency's early era cut to 1985-94, for agency-level comparisons on a
+# common baseline (e.g., the reform-era departments)
+window_agency <- window_wide |>
+  transmute(agency_id, deaths_early_8594 = deaths_early, years_early_8594 = years_early)
 
 # 7. Representativeness ----------------------------------------------------------
 # Usable vs. unusable frame agencies: SHR police killings per 100,000 a year in
@@ -905,7 +1115,32 @@ summary_tbl <- tribble(
                                  agency_pop$agency_id[agency_pop$pop_recent_source %in% "LEAIC 2012"]),
   "paper_stated_agency_years", nrow(paper_stated),
   "sample_weighted_shr_rate_mean", sample_vs_universe$weighted_shr_rate_mean,
-  "sample_weighted_wapo_rate_mean", sample_vs_universe$weighted_wapo_rate_mean
+  "sample_weighted_wapo_rate_mean", sample_vs_universe$weighted_wapo_rate_mean,
+  # Recent-era sources, entered agencies
+  "recent_years", nrow(recent_src),
+  "recent_years_hand_built", sum(recent_src$src == "hand-built"),
+  "recent_years_wapo", sum(recent_src$src == "WaPo"),
+  "recent_years_mpv", sum(recent_src$src == "MPV"),
+  "recent_hand_built_differ_years", sum(recent_sources$differ_years),
+  "recent_hand_built_differ_agencies", sum(recent_sources$differ_years > 0),
+  "recent_hand_built_deaths", sum(recent_sources$hand_built_deaths),
+  "recent_hand_built_wapo_deaths", sum(recent_sources$wapo_deaths),
+  # Multi-agency WaPo deaths, entered agencies, 2015-24
+  "wapo_deaths_credited", multi_summary$deaths,
+  "wapo_deaths_multi_agency", multi_summary$multi,
+  "wapo_multi_share_certainty", multi_summary$multi_certainty / multi_summary$deaths_certainty,
+  "wapo_multi_share_sampled", (multi_summary$multi - multi_summary$multi_certainty) /
+    (multi_summary$deaths - multi_summary$deaths_certainty),
+  # Undercount stress test
+  "tipping_add_count", tip$tipping_add[tip$measure == "count"],
+  "tipping_add_rate", tip$tipping_add[tip$measure == "rate"],
+  "tipping_allzero_count", tip_alt$tipping_add[tip_alt$model == "per agency, all-zero agencies included" & tip_alt$measure == "count"],
+  "tipping_allzero_rate", tip_alt$tipping_add[tip_alt$model == "per agency, all-zero agencies included" & tip_alt$measure == "rate"],
+  "tipping_decade_count", tip_alt$tipping_add[tip_alt$model == "per decade of early era" & tip_alt$measure == "count"],
+  "tipping_decade_rate", tip_alt$tipping_add[tip_alt$model == "per decade of early era" & tip_alt$measure == "rate"],
+  "informative_early_le2", sum(entered$deaths_early <= 2 & entered$deaths_early + entered$deaths_recent > 0),
+  "informative_early_le2_wshare", with(entered |> filter(deaths_early + deaths_recent > 0),
+                                       sum(w[deaths_early <= 2]) / sum(w))
 )
 stopifnot(sum(summary_tbl$value[summary_tbl$metric %in%
                                     c("count_fewer", "count_more", "count_same")]) == n_tested,
@@ -919,15 +1154,21 @@ attrition <- main_wide |>
 
 round_dbl <- function(df, digits = 3) df |> mutate(across(where(is.double), \(x) round(x, digits)))
 write_csv(sample_agencies |>
+            left_join(window_agency, by = "agency_id") |>
             select(ori, agency_id, agency_name, state_abb, label, stratum, pool_n, design_weight,
                    w, status, recall, recall_status, deaths_early, years_early, first_early,
                    last_early, deaths_recent, years_recent, first_recent, last_recent,
                    pop_early, pop_recent, pop_recent_source, per_year_early, per_year_recent,
                    rate_early, rate_recent, log_rr_count, log_rr_rate, p_count, p_rate,
-                   change_count, change_rate) |>
+                   change_count, change_rate, deaths_early_8594, years_early_8594) |>
             round_dbl(4),
           file.path(tab_dir, "sample_agencies.csv"))
 write_csv(estimates |> round_dbl(4), file.path(tab_dir, "sample_estimates.csv"))
+write_csv(ratio_of_sums |> round_dbl(4), file.path(tab_dir, "sample_ratio_of_sums.csv"))
+write_csv(stress |> left_join(tip, by = c("estimand", "measure")) |> round_dbl(4),
+          file.path(tab_dir, "sample_undercount_stress.csv"))
+write_csv(tip_alt |> round_dbl(4), file.path(tab_dir, "sample_tipping_points.csv"))
+write_csv(recent_sources, file.path(tab_dir, "sample_recent_sources.csv"))
 write_csv(representativeness |> round_dbl(4), file.path(tab_dir, "sample_representativeness.csv"))
 write_csv(representativeness_region |> round_dbl(4),
           file.path(tab_dir, "sample_representativeness_region.csv"))

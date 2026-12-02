@@ -1,0 +1,7 @@
+model,measure,tipping_add
+per agency,count,1.5635
+per agency,rate,1.0568
+"per agency, all-zero agencies included",count,0.9908
+"per agency, all-zero agencies included",rate,0.6234
+per decade of early era,count,2.0269
+per decade of early era,rate,1.3651

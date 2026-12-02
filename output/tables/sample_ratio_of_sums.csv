@@ -1,0 +1,7 @@
+run,estimand,measure,agencies,est,ci_lo,ci_hi,df
+Main,pooled (ratio of sums),count,52,1.1164,0.8092,1.5403,45
+Main,pooled (ratio of sums),rate,52,0.935,0.6982,1.2522,45
+Excluding the 4 largest departments,pooled (ratio of sums),count,48,1.4959,1.1086,2.0185,41
+Excluding the 4 largest departments,pooled (ratio of sums),rate,48,1.2324,0.9447,1.6077,41
+Early era 1985-94 only (not pre-registered),pooled (ratio of sums),count,52,1.2312,0.9331,1.6244,45
+Early era 1985-94 only (not pre-registered),pooled (ratio of sums),rate,52,1.0312,0.8049,1.3211,45

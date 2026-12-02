@@ -22,3 +22,6 @@ manuscript/
 
 # Wayback scouting output (regenerable by tools/historical_ois/wayback_find.py)
 output/tables/wayback_candidates.csv
+
+# Superseded local folder (scan log only)
+wapo_historical_merge/
