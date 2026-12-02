@@ -58,6 +58,11 @@ dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(ms_dir, recursive = TRUE, showWarnings = FALSE)
 MS_MAX_HEIGHT <- 7   # inches: figure plus double-spaced caption must fit in 9in
 
+#' APA: spell out whole numbers below 10 in caption prose
+num_word <- function(x) if (x >= 0 && x < 10 && x == round(x)) {
+  c("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[x + 1]
+} else format(x, big.mark = ",")
+
 #' Record a figure's title, subtitle and note as caption text, one line each
 captions <- list()
 record_caption <- function(name, title, subtitle = NA, note = NA) {
@@ -204,17 +209,18 @@ p_map <- plot_usmap(regions = "states", exclude = c("AK", "HI"),
   scale_size_area(max_size = 9, breaks = c(1e5, 5e5, 1e6, 4e6),
                   labels = c("100,000", "500,000", "1 million", "4 million"),
                   name = "Population served") +
-  guides(fill = guide_legend(override.aes = list(shape = 21, size = 3.5), order = 1, ncol = 3),
-         shape = guide_legend(override.aes = list(size = 3.5, fill = "grey80"), order = 2),
-         size = guide_legend(override.aes = list(shape = 21, fill = "grey80"), order = 3)) +
+  # The fill key is drawn as its own panel (below) so its second row can be centered
+  guides(fill = "none",
+         shape = guide_legend(override.aes = list(size = 3.5, fill = "grey80"), order = 1),
+         size = guide_legend(override.aes = list(shape = 21, fill = "grey80"), order = 2)) +
   labs(title = str_wrap(sprintf(
-         "The %d agencies drawn: all %d usable agencies serving 500,000 or more, and %d sampled from %d region-by-size strata",
-         nrow(agencies), n_cert, n_samp, n_strata), 70),
+         "The %d agencies drawn: all %d usable agencies serving 500,000 or more, and %d sampled from %s region-by-size strata",
+         nrow(agencies), n_cert, n_samp, num_word(n_strata)), 70),
        subtitle = str_wrap(sprintf(paste0(
-         "%d enter the comparison; %d have too few years before 1995. ",
+         "Of these, %d have at least five years in each era and %s have too few years before 1995. ",
          "Fill gives each agency's change in deaths per resident (exact Poisson test, p < .05). ",
          "Markers sit at the LEAIC's point for each agency, so a city and its county overlap."),
-         nrow(entered), nrow(agencies) - nrow(entered)), 100)) +
+         nrow(entered), num_word(nrow(agencies) - nrow(entered))), 100)) +
   theme(plot.title = element_text(face = "bold", size = 11),
         plot.subtitle = element_text(size = 8.5),
         legend.position = "bottom", legend.box = "vertical",
@@ -222,14 +228,65 @@ p_map <- plot_usmap(regions = "states", exclude = c("AK", "HI"),
         legend.title.position = "top", legend.spacing.y = unit(2, "pt"),
         axis.title = element_blank())
 
-save_both(p_map, "fig1_sample_map", height = 6, ms_height = 5.2)
+# Fill key: three outcomes on the first row, the two remaining states centered
+# beneath them. ggplot's legend cannot center a partial row, so the key is a
+# small plot in inches, with label widths estimated at 8pt (~0.064 in a character)
+KEY_ROWS <- list(c("Fewer now", "More now", "Did not enter"),
+                 c("About the same", NO_DEATHS))
+stopifnot(setequal(unlist(KEY_ROWS), names(map_fills)))
+key_pts <- imap_dfr(KEY_ROWS, \(labs_, i) {
+  w <- 0.14 + 0.08 + nchar(labs_) * 0.064      # key + gap + text
+  gap <- 0.35
+  left <- FIG_WIDTH / 2 - (sum(w) + gap * (length(w) - 1)) / 2
+  tibble(direction = labs_, y = -i, x = left + c(0, head(cumsum(w + gap), -1)) + 0.07)
+})
+p_key <- ggplot(key_pts, aes(x, y)) +
+  geom_point(aes(fill = direction), shape = 21, size = 3.5, color = "grey15", stroke = 0.3) +
+  geom_text(aes(x = x + 0.15, label = direction), hjust = 0, size = 8 / .pt) +
+  annotate("text", x = FIG_WIDTH / 2, y = -0.3, label = "Deaths per resident, 2015–25 vs. before 1995",
+           size = 8 / .pt) +
+  scale_fill_manual(values = map_fills, guide = "none") +
+  scale_x_continuous(limits = c(0, FIG_WIDTH), expand = c(0, 0)) +
+  scale_y_continuous(limits = c(-2.35, -0.05), expand = c(0, 0)) +
+  theme_void()
+
+#' Map, then the fill key, then the shape and size legends
+fig1_layout <- function(map) {
+  map + p_key + guide_area() +
+    plot_layout(ncol = 1, heights = c(1, 0.16, 0.2), guides = "collect") &
+    theme(legend.position = "bottom", legend.box = "vertical",
+          legend.title = element_text(size = 8), legend.text = element_text(size = 8),
+          legend.title.position = "top", legend.spacing.y = unit(0, "pt"),
+          legend.margin = margin(0, 0, 0, 0))
+}
+record_caption("fig1_sample_map", get_labs(p_map)$title, get_labs(p_map)$subtitle)
+ggsave(file.path(fig_dir, "fig1_sample_map.png"),
+       fig1_layout(p_map + labs(title = NULL, subtitle = NULL)) +
+         plot_annotation(title = get_labs(p_map)$title, subtitle = get_labs(p_map)$subtitle,
+                         theme = theme(plot.title = element_text(face = "bold", size = 11),
+                                       plot.subtitle = element_text(size = 8.5))),
+       width = FIG_WIDTH, height = 6, dpi = 300, bg = "white")
+ggsave(file.path(ms_dir, "fig1_sample_map.png"),
+       fig1_layout(p_map + labs(title = NULL, subtitle = NULL)),
+       width = FIG_WIDTH, height = 5.2, dpi = 300, bg = "white")
 
 # 3. Fig 2: headline estimates -----------------------------------------------------
-est_plot <- main |>
+# Deaths per SHR homicide sit beside the main rows, starred: not pre-registered,
+# and limited to the agencies and years the SHR covers
+RUN_HOM <- "Deaths per SHR homicide, years filed through 2020 (not pre-registered)"
+hom_est <- estimates |> filter(run == RUN_HOM, measure == "per homicide")
+stopifnot(nrow(hom_est) == 2, n_distinct(hom_est$agencies) == 1)
+est_plot <- bind_rows(main, hom_est) |>
   mutate(estimand_lab = if_else(estimand == "pooled", "Pooled ratio", "Typical-agency ratio"),
-         measure_lab = if_else(measure == "count", "Deaths a year", "Deaths per resident"),
-         row = fct_rev(fct_inorder(paste(estimand_lab, measure_lab, sep = "\n"))),
+         measure_lab = case_when(measure == "count" ~ "Deaths a year",
+                                 measure == "rate" ~ "Deaths per resident",
+                                 measure == "per homicide" ~ "Deaths per SHR homicide*"),
+         measure_lab = factor(measure_lab, levels = c("Deaths a year", "Deaths per resident",
+                                                      "Deaths per SHR homicide*"))) |>
+  arrange(estimand_lab, measure_lab) |>
+  mutate(row = fct_rev(fct_inorder(paste(estimand_lab, measure_lab, sep = "\n"))),
          lab = fmt_est(est, ci_lo, ci_hi))
+stopifnot(nrow(est_plot) == 6)
 
 pc <- get_est("pooled", "count")
 tc <- get_est("typical agency", "count")
@@ -239,11 +296,12 @@ p_est <- ggplot(est_plot, aes(est, row, color = estimand)) +
   geom_errorbar(aes(xmin = ci_lo, xmax = ci_hi), width = 0, orientation = "y", linewidth = 1.1) +
   geom_point(size = 3.2) +
   geom_text(aes(x = ci_hi, label = lab), hjust = -0.12, size = 3.2, show.legend = FALSE) +
-  annotate("text", x = 1, y = 4.6, label = "No change", size = 3, color = "grey45") +
+  # Beside the line, not across it
+  annotate("text", x = 0.98, y = 6.55, label = "No change", hjust = 1, size = 3, color = "grey45") +
   scale_color_manual(values = estimand_colors, guide = "none") +
   scale_x_continuous(trans = "log", breaks = c(0.5, 0.75, 1, 1.5, 2, 3),
                      labels = c("0.5", "0.75", "1", "1.5", "2", "3"),
-                     limits = c(0.5, 5)) +
+                     limits = c(0.5, 6)) +
   scale_y_discrete(expand = expansion(add = c(0.6, 0.9))) +
   labs(x = "Ratio, 2015–25 to before 1995 (log scale)", y = NULL,
        title = str_wrap(sprintf(paste0(
@@ -251,14 +309,16 @@ p_est <- ggplot(est_plot, aes(est, row, color = estimand)) +
          "the typical agency kills about %s as many people a year (%.2f)"),
          pc$est, if (round(tc$est) == 2) "twice" else sprintf("%.1f times", tc$est), tc$est), 62),
        subtitle = str_wrap(sprintf(paste0(
-         "%d agencies, design-weighted, with 95%% CIs (t on %d df). The pooled ratio weights ",
+         "%d agencies in the analytic sample, design-weighted, with 95%% CIs (t on %d df). The pooled ratio weights ",
          "agencies by their deaths, so large departments dominate it; the typical-agency ratio ",
-         "is the mean of each agency's own log ratio."), unique(main$agencies), unique(main$df)), 95)) +
+         "is the mean of each agency's own log ratio. *Not pre-registered: deaths per SHR murder ",
+         "victim, in years the agency filed through 2020 (%d agencies, t on %d df)."),
+         unique(main$agencies), unique(main$df), hom_est$agencies[1], hom_est$df[1]), 95)) +
   theme_project() +
   theme(plot.title.position = "plot", plot.subtitle = element_text(size = 9),
         panel.grid.major.y = element_blank(), axis.text.y = element_text(hjust = 0))
 
-save_both(p_est, "fig2_estimates", height = 3.6, ms_height = 2.6)
+save_both(p_est, "fig2_estimates", height = 4.6, ms_height = 3.6)
 
 # 4. Fig 3: rate then vs. now ------------------------------------------------------
 scatter <- informative |>
@@ -332,8 +392,8 @@ p_dumbbell <- ggplot(dumbbell, aes(y = short)) +
          "Per resident, %d of the %d agencies kill clearly fewer people than before 1995, ",
          "%d clearly more"), n_dir[["Fewer now"]], nrow(dumbbell), n_dir[["More now"]]), 62),
        subtitle = str_wrap(sprintf(paste0(
-         "Grey dot: before 1995; colored dot: 2015–25. In the other %d, the change is too small ",
-         "to tell from chance (exact Poisson test, p < .05). Population is the SHR median for ",
+         "Grey dot: before 1995; colored dot: 2015–25. The other %d show no statistically ",
+         "detectable change (exact Poisson test, p < .05). Population is the SHR median for ",
          "1985–94 and 2015–24 (LEAIC 2012 where the SHR has none)."),
          n_dir[["About the same"]]), 95)) +
   theme_project(base_size = 10) +
@@ -438,17 +498,20 @@ p_trend <- ggplot(trend, aes(year)) +
   labs(x = NULL, y = sprintf("Deaths a year\n(%d–%s = 100, log scale)", min(INDEX_BASE),
                              str_sub(max(INDEX_BASE), 3, 4)),
        title = str_wrap(sprintf(paste0(
-         "In the same agencies, the SHR records %s of the deaths counted here before 1995, ",
+         "The SHR recorded %s of these agencies' fatal police shootings before 1995, ",
          "but only %s since 2015"),
          scales::percent(shr_early$shr_share, accuracy = 1),
          scales::percent(shr_recent$shr_share, accuracy = 1)), 62),
        subtitle = str_wrap(sprintf(paste0(
-         "Top: deaths a year in the %d sample agencies (design-weighted Poisson model with agency ",
-         "fixed effects, 95%% CI), about %.0f in 2015–25 against 100 in %d–%s. The early 1970s, ",
-         "with only a few large cities, ran far higher, so the pre-registered pooled ratio over ",
-         "1970–94 is %s. Middle: the SHR's share of these deaths, where the agency filed."),
-         n_distinct(own$agency_id), recent_mean, min(INDEX_BASE), str_sub(max(INDEX_BASE), 3, 4),
-         fmt_est(pc$est, pc$ci_lo, pc$ci_hi)), 100)) +
+         "Top: deaths a year in the %d agencies of the analytic sample, design-weighted and scaled ",
+         "so that %d–%s equals 100 (log scale), with 95%% CIs from a Poisson model with agency ",
+         "fixed effects. They average about %.0f in 2015–25. Before 1985 only a few large cities ",
+         "have counts, and those ran far higher, so the pre-registered pooled ratio over 1970–94 is %s. ",
+         "Middle: the SHR's count as a share of the count used here, in years the agency filed ",
+         "(Florida agencies file none). Bottom: the number of agencies with a count in each year. ",
+         "The years %d–%d were not rebuilt."),
+         n_distinct(own$agency_id), min(INDEX_BASE), str_sub(max(INDEX_BASE), 3, 4), recent_mean,
+         fmt_est(pc$est, pc$ci_lo, pc$ci_hi), max(INDEX_EARLY) + 1, min(INDEX_RECENT) - 1), 100)) +
   theme_project() +
   theme(plot.title.position = "plot", plot.subtitle = element_text(size = 9),
         axis.text.x = element_blank())
@@ -515,6 +578,7 @@ rob <- estimates |>
   mutate(run_lab = run |>
            str_replace("^Adding the agencies rebuilt before the protocol but not drawn.*$",
                        sprintf("Adding the %d agencies rebuilt before the protocol", n_added)) |>
+           str_replace("paper-stated years", "printed-tally years") |>   # the manuscript's term
            str_remove("^Typical agency: ") |>
            str_to_sentence() |>
            str_replace("\\blasd\\b", "LASD") |>
@@ -551,7 +615,7 @@ p_rob <- ggplot(rob, aes(est, run_lab, color = measure_lab)) +
          "The pooled ratio rises without the four largest departments, and when the early era ",
          "starts in 1985, since a few large cities ran far higher in the 1970s. Runs below the ",
          "dashed rule were added after the results and were not pre-registered. Zero-handling ",
-         "runs apply to the typical-agency ratio only. Every run is in sample_estimates.csv."), 100)) +
+         "runs apply to the typical-agency ratio only."), 100)) +
   theme_project(base_size = 10) +
   theme(plot.title.position = "plot", plot.subtitle = element_text(size = 8.5),
         panel.grid.major.y = element_blank(), legend.position = "top",
