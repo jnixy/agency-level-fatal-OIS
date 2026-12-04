@@ -53,3 +53,8 @@ tipping_decade_count,2.0269
 tipping_decade_rate,1.3651
 informative_early_le2,11
 informative_early_le2_wshare,0.3801
+pop_share_us_1990,0.3759
+frame_share_us_1990,0.2473
+pop_share_us_2020,0.3523
+pop_recent_missing,4
+pop_wapo_share_2015_24,0.4017

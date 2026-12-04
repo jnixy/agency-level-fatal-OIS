@@ -111,6 +111,10 @@ POLICE_CIRC      <- "felon killed by police"   # as in 04c
 FIREARMS         <- c("handgun", "rifle", "shotgun", "other firearm", "firearm (type not stated)")
 MATCH_MONTH_TOL  <- 1           # capture-recapture: months apart a newspaper case and an SHR victim may be
 MATCH_AGE_TOL    <- 2           # capture-recapture: years of age apart
+# Census resident population (decennial counts), the denominators for the share
+# of U.S. residents the population agencies serve; each sits near its era's middle
+US_POP_1990      <- 248709873
+US_POP_2020      <- 331449281
 # Recall statuses with no recall value that still count as respondents:
 # no FE cases to test, or a department/paper-stated series with no recall run
 RECALL_NA_OK     <- c("not measurable", "not applicable")
@@ -998,6 +1002,23 @@ frame_rates <- coverage |>
          wapo_rate_recent = wapo_deaths / (length(WAPO_YEARS) * pop_recent) * PER)
 stopifnot(nrow(frame_rates) == nrow(coverage))
 
+# Added 2026-12-04 (JN comment): how much of the country the population and the
+# frame cover. SHR population served counts a sheriff's unincorporated area
+# only, so city and county agencies overlap little and the sums are close to
+# the residents served. WaPo deaths count each incident once, however many
+# population agencies it lists.
+pop_wapo_ids <- inc_agency |> filter(year %in% WAPO_YEARS)
+population_share <- frame_rates |>
+  summarise(pop_share_us_1990 = sum(pop_median_1985_94) / US_POP_1990,
+            frame_share_us_1990 = sum(pop_median_1985_94[usable]) / US_POP_1990,
+            pop_share_us_2020 = sum(pop_recent, na.rm = TRUE) / US_POP_2020,
+            pop_recent_missing = sum(is.na(pop_recent))) |>
+  mutate(pop_wapo_share_2015_24 =
+           n_distinct(pop_wapo_ids$id[pop_wapo_ids$agency_id %in% frame_rates$agency_id]) /
+           n_distinct(wapo_inc$id[as.integer(str_sub(wapo_inc$date, 1, 4)) %in% WAPO_YEARS]))
+stopifnot(with(population_share, pop_share_us_1990 > frame_share_us_1990,
+               pop_share_us_1990 < 1, pop_wapo_share_2015_24 < 1))
+
 #' Agencies, median population, and SHR/WaPo rates (mean of agencies, pooled)
 summarise_rates <- function(df) {
   df |>
@@ -1140,7 +1161,13 @@ summary_tbl <- tribble(
   "tipping_decade_rate", tip_alt$tipping_add[tip_alt$model == "per decade of early era" & tip_alt$measure == "rate"],
   "informative_early_le2", sum(entered$deaths_early <= 2 & entered$deaths_early + entered$deaths_recent > 0),
   "informative_early_le2_wshare", with(entered |> filter(deaths_early + deaths_recent > 0),
-                                       sum(w[deaths_early <= 2]) / sum(w))
+                                       sum(w[deaths_early <= 2]) / sum(w)),
+  # Share of U.S. residents and WaPo deaths covered by the population and frame
+  "pop_share_us_1990", population_share$pop_share_us_1990,
+  "frame_share_us_1990", population_share$frame_share_us_1990,
+  "pop_share_us_2020", population_share$pop_share_us_2020,
+  "pop_recent_missing", population_share$pop_recent_missing,
+  "pop_wapo_share_2015_24", population_share$pop_wapo_share_2015_24
 )
 stopifnot(sum(summary_tbl$value[summary_tbl$metric %in%
                                     c("count_fewer", "count_more", "count_same")]) == n_tested,
