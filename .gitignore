@@ -25,3 +25,6 @@ output/tables/wayback_candidates.csv
 
 # Superseded local folder (scan log only)
 wapo_historical_merge/
+
+# Journal correspondence (submissions, reviews, responses) stays local
+correspondence/
