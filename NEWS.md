@@ -2,6 +2,12 @@
 
 Updates to the data and analysis, newest first.
 
+## December 2026
+
+- **Clarified the pooled ratio, and added the ratio of total deaths per year beside it.** The pre-registered pooled ratio is a fixed-effects Poisson (0.97, 95% CI 0.69–1.35). Because early eras run from 5 to 25 years, it weights agencies observed longer more heavily, so it is not the same as the ratio of total deaths per year, which is 1.12 (0.81–1.54). Neither excludes 1. See [`docs/results.md`](docs/results.md).
+- **New checks, not pre-registered:** a recent era from WaPo alone, fractional crediting of multi-agency WaPo deaths, and a stress test for missed early deaths. The typical-agency ratio survives the first two (2.02 and 1.93) but its interval would include 1 if the newspapers had missed as few as one or two early deaths per agency (1.6 in deaths per year, 1.1 per resident; lower if the two agencies with no deaths in either era also missed some). Tipping points under three error models are in `output/tables/sample_tipping_points.csv`.
+- **The protocol-v1.0 draw is now frozen** in `data/protocol/sample_draw_v1.0.csv`, and `08c_draw_sample.R` reads it. Pipeline runs record package versions in `output/session_info.txt`.
+
 ## November 2026
 
 - **The long-run comparison is being redone on a pre-specified random sample.** The headline below rests on agencies that were chosen because they had a usable newspaper archive, and it drifted as agencies were added. A protocol deposited before further collection fixes the design:

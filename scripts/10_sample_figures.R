@@ -566,7 +566,9 @@ run_order <- c("Main",
                "Typical agency: continuity correction only for agencies with a zero era",
                "Early era 1985-94 only (not pre-registered)",
                "Early newspaper years raised to a capture-recapture estimate (not pre-registered)",
-               "Deaths per SHR homicide, years filed through 2020 (not pre-registered)")
+               "Deaths per SHR homicide, years filed through 2020 (not pre-registered)",
+               "Recent era from WaPo throughout 2015-24 (not pre-registered)",
+               "Multi-agency WaPo deaths credited 1/k to each agency (not pre-registered)")
 stopifnot(setequal(run_order, unique(estimates$run)))
 # Runs added after the results sit at the bottom, below a rule
 n_post_hoc <- sum(str_detect(run_order, "not pre-registered"))
@@ -584,6 +586,8 @@ rob <- estimates |>
            str_replace("\\blasd\\b", "LASD") |>
            str_replace("\\bshr\\b", "SHR") |>
            str_replace("1985-94", "1985–94") |>
+           str_replace("2015-24", "2015–24") |>
+           str_replace("\\bwapo\\b", "WaPo") |>
            str_remove(fixed(" (not pre-registered)")) |>
            str_wrap(34),
          run_lab = fct_rev(factor(run_lab, levels = unique(run_lab[order(match(run, run_order))]))),
@@ -609,7 +613,7 @@ p_rob <- ggplot(rob, aes(est, run_lab, color = measure_lab)) +
   scale_x_continuous(trans = "log", breaks = c(0.5, 0.75, 1, 1.5, 2, 3),
                      labels = c("0.5", "0.75", "1", "1.5", "2", "3")) +
   labs(x = "Ratio, recent era to early era (log scale, 95% CI)", y = NULL,
-       title = str_wrap(paste0("The typical-agency ratio stays well above 1 in every run; the pooled ratio ",
+       title = str_wrap(paste0("The typical-agency ratio stays above 1 in every sensitivity run; the pooled ratio ",
                                "depends on a few large departments and on the early 1970s"), 70),
        subtitle = str_wrap(paste0(
          "The pooled ratio rises without the four largest departments, and when the early era ",
@@ -621,7 +625,7 @@ p_rob <- ggplot(rob, aes(est, run_lab, color = measure_lab)) +
         panel.grid.major.y = element_blank(), legend.position = "top",
         legend.justification = "left", axis.text.y = element_text(size = 8))
 
-save_both(p_rob, "figA1_robustness", height = 6.8, ms_height = 6)
+save_both(p_rob, "figA1_robustness", height = 7.6, ms_height = 6.8)
 
 # 8. Export ----------------------------------------------------------------------
 write_csv(trend |>

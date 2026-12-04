@@ -53,11 +53,13 @@ The published outputs were built from the snapshot dated 2026-11-04.
 
 `scripts/04c_shr.R` warns if the file's checksum differs from the one above. Only the aggregated agency-year counts (`clean/shr_agency_year.csv`) are in the repo.
 
-**The LEAIC** is distributed by ICPSR under terms that do not allow redistribution. To run `03_fe_crosswalk.R` (and `tools/agency_key/build_agency_key.R`):
+**The LEAIC** is distributed by ICPSR under terms that do not allow redistribution. To run `03_fe_crosswalk.R`, `09_sample_analysis.R` (and `tools/agency_key/build_agency_key.R`):
 1. Download ICPSR 35158 in R format.
-2. Put `35158-0001-Data.rda` in `data/raw/`.
+2. Put `35158-0001-Data.rda` in `data/raw/`. SHA-256: `5393f91e09f1d005b73f0a39a16520cf400f11092c8303ad46224d165b5cf0d8`.
 
-Nothing else in the pipeline needs it.
+`09_sample_analysis.R` reads it for the 2012 population of sampled agencies with no 2015–24 SHR population (Florida files no SHR: Volusia and Polk County SOs; only Volusia enters the comparison). It stops if the file is missing and warns if the checksum differs. Nothing else in the pipeline needs it.
+
+**The protocol-v1.0 draw** is frozen in `protocol/sample_draw_v1.0.csv` (the universe, pools, allocation, selection, and design weights as drawn on 2026-11-15). `08c_draw_sample.R` reads it rather than re-deriving the universe from the coverage audit, whose `audit_status` relabels agencies rebuilt after the draw.
 
 **Without FE, MPV, and the LEAIC**, steps 01–02 still run, and the published `data/clean/` and `output/` files are already in the repo.
 

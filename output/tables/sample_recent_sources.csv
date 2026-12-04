@@ -1,0 +1,33 @@
+agency_id,hand_built_years,differ_years,hand_built_deaths,wapo_deaths,documented_source,label,stratum
+TXHPD00,7,3,61,52,Houston PD OIS page,"houston police department, TX",certainty
+NY03030,7,4,57,52,NYPD use-of-force reports,"new york city police department, NY",certainty
+TXDPD00,8,4,24,19,Dallas open data portal,"dallas police department, TX",certainty
+CA01942,8,3,123,119,,"los angeles police department, CA",certainty
+GA03302,6,1,8,11,Atlanta Journal-Constitution database,"cobb county police department, GA",South 250-500k
+CODPD00,8,2,41,39,,"denver police department, CO",West 250-500k
+PAPEP00,8,2,32,30,,"philadelphia police department, PA",certainty
+CA01900,8,3,95,96,,"los angeles county sheriff's office, CA",certainty
+NY01401,8,1,2,3,,"buffalo police department, NY",Northeast 250-500k
+OHCOP00,8,1,36,35,,"columbus police department, OH",certainty
+CA00100,8,0,4,4,,"alameda county sheriff's office, CA",West 100-250k
+CA03400,8,0,17,17,,"sacramento county sheriff's office, CA",certainty
+CA03700,8,0,16,16,,"san diego county sheriff's office, CA",certainty
+CA03711,8,0,34,34,,"san diego police department, CA",certainty
+CA03801,8,0,19,19,SFPD OIS investigations sheet,"san francisco police department, CA",certainty
+CA04313,8,0,23,23,,"san jose police department, CA",certainty
+CO00101,8,0,21,21,,"aurora police department, CO",West 100-250k
+CO02101,8,0,23,23,,"colorado springs police department, CO",West 250-500k
+DCMPD00,8,0,18,18,,"Washington, DC",certainty
+FL02900,8,0,14,14,,"hillsborough county sheriff's office, FL",certainty
+ILCPD00,8,0,47,47,,"chicago police dept, IL",certainty
+KY05680,8,0,24,24,,"louisville pd, KY",South 250-500k
+LANPD00,8,0,9,9,,"new orleans police department, LA",certainty
+MDBPD00,8,0,22,22,,"baltimore police department, MD",certainty
+MN06209,8,0,10,10,Star Tribune database,"st. paul police department, MN",Midwest 250-500k
+OHCLP00,8,0,8,8,,"cleveland police department, OH",certainty
+TX10100,8,0,34,34,,"harris county sheriff's office, TX",certainty
+TXSPD00,8,0,55,55,,"san antonio police department, TX",certainty
+VA12800,8,0,8,8,,"virginia beach police department, VA",South 250-500k
+WASPD00,8,0,19,19,,"seattle police department, WA",certainty
+WI01301,8,0,3,3,,"madison police department, WI",Midwest 100-250k
+WIMPD00,8,0,17,17,,"milwaukee police department, WI",certainty

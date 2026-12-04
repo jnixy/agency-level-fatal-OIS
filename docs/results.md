@@ -10,8 +10,11 @@ The protocol fixed two estimands in advance, each in counts and in rates per 100
 
 | | Counts | Rates per 100,000 |
 |---|---|---|
-| **Pooled ratio:** all deaths since 2015 vs. before 1995, per year | 0.97 (95% CI 0.69–1.35) | 0.83 (0.61–1.13) |
+| **Pooled ratio** (pre-registered fixed-effects Poisson) | 0.97 (95% CI 0.69–1.35) | 0.83 (0.61–1.13) |
+| Ratio of total deaths per year, recent over early (not pre-registered) | 1.12 (0.81–1.54) | 0.94 (0.70–1.25) |
 | **Typical-agency ratio:** the change in the typical agency | 2.01 (1.40–2.89) | 1.71 (1.28–2.27) |
+
+**Two versions of the pooled ratio.** The protocol describes the pooled ratio as recent deaths per year over early deaths per year, pooled across agencies, and names a Poisson model with agency fixed effects to estimate it. The two coincide only when every agency's early and recent eras have the same relative length. Here early eras run from 5 to 25 years, and the Poisson gives more weight to agencies observed longer: New York, Los Angeles, Chicago, Philadelphia, and Dallas, all of which declined. The ratio of the design-weighted totals is therefore higher (1.12). Neither version excludes 1. With a common 1985–94 early era the two nearly coincide (1.20 and 1.23).
 
 ![Pooled and typical-agency ratios](../output/figures/fig2_estimates.png)
 
@@ -31,7 +34,7 @@ The protocol fixed two estimands in advance, each in counts and in rates per 100
 
 The 11 certainty agencies with no usable archive are listed with their SHR, Fatal Encounters, and *Post* counts in [`sample_certainty_unusable.csv`](../output/tables/sample_certainty_unusable.csv): Suffolk County, Detroit, Nassau County, Phoenix, Honolulu, Jacksonville, Memphis, Las Vegas, Boston, El Paso, and Nashville.
 
-**Robustness.** Neither estimand is driven by the measurement choices:
+**Robustness.** No pre-registered sensitivity run changes either estimand's direction:
 
 | Run | Pooled (counts) | Typical agency (counts) |
 |---|---|---|
@@ -70,6 +73,12 @@ So against the late 1980s and early 1990s, the pooled count is somewhat higher n
   - Homicide fell steeply in the largest cities, and police killings fell less, so relative to crime even the pooled ratio is above 1.
 
 Both are in [`sample_capture_recapture.csv`](../output/tables/sample_capture_recapture.csv), [`sample_homicide_check.csv`](../output/tables/sample_homicide_check.csv), and [`sample_estimates.csv`](../output/tables/sample_estimates.csv), and below the dashed rule in the figure.
+
+**Checks added in December 2026 (not pre-registered).**
+
+- **Recent era from WaPo alone.** For 2015–22, the hand-built count is used where one exists. Of the 594 recent agency-years, 252 come from the hand-built series, 288 from WaPo, and 54 from MPV. In 24 hand-built years, spread over 10 agencies, the count differs from WaPo's (924 deaths vs. 901 over the hand-built years WaPo covers). The largest gaps are Houston, NYPD, and Dallas (department records) and Cobb County (the *AJC* database). Using WaPo for every 2015–24 year gives a pooled ratio of 0.96 (0.69–1.34) and a typical-agency ratio of 2.02 (1.41–2.90). Agency detail: [`sample_recent_sources.csv`](../output/tables/sample_recent_sources.csv).
+- **Multi-agency deaths.** WaPo credits a death to every agency it lists; the early rule credits only agencies whose officer fired. Of 1,417 WaPo deaths credited to the analytic sample, 71 (5.0%) list more than one agency (9.7% for sampled agencies, 3.5% for certainty agencies). Crediting each 1/*k* gives a pooled ratio of 0.95 (0.68–1.32) and a typical-agency ratio of 1.93 (1.35–2.76).
+- **Missed early deaths.** The typical-agency ratio leans on agencies with few early deaths (11 of 52 had two or fewer; 38% of the design weight). A proportional shortfall barely moves it (1.51, 1.03–2.21, at 70% recall everywhere). A fixed shortfall does: adding one missed death to every agency's early era gives 1.50 (1.11–2.02), and adding two gives 1.22 (0.93–1.61). The lower bound reaches 1 at about 1.6 added deaths per agency in counts and 1.1 per resident. The capture-recapture check above adds a mean of 2.7 deaths per agency but a median of 0, and the typical-agency ratio survives it. Grid: [`sample_undercount_stress.csv`](../output/tables/sample_undercount_stress.csv).
 
 ![Every robustness run](../output/figures/figA1_robustness.png)
 

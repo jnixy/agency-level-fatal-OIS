@@ -1,0 +1,156 @@
+ori,agency_name,state_abb,stratum,audit_status_at_draw,pool_n,alloc_n,selected,design_weight
+IL01600,cook county sheriff's office,IL,Midwest 100-250k,usable,11,3,FALSE,NA
+IL08402,springfield police dept,IL,Midwest 100-250k,strong,11,3,FALSE,NA
+IN00201,fort wayne police,IN,Midwest 100-250k,strong,11,3,FALSE,NA
+IN04505,gary police,IN,Midwest 100-250k,strong,11,3,FALSE,NA
+MO05000,jefferson county sheriff's office,MO,Midwest 100-250k,usable,11,3,FALSE,NA
+NB05501,lincoln police dept,NE,Midwest 100-250k,usable,11,3,FALSE,NA
+OH05700,montgomery county sheriff's office,OH,Midwest 100-250k,usable,11,3,FALSE,NA
+OH05702,dayton police department,OH,Midwest 100-250k,strong,11,3,TRUE,3.6666666666666665
+OH07600,stark county sheriff's office,OH,Midwest 100-250k,usable,11,3,TRUE,3.6666666666666665
+OH07701,akron police department,OH,Midwest 100-250k,strong,11,3,FALSE,NA
+WI01301,madison police department,WI,Midwest 100-250k,strong,11,3,TRUE,3.6666666666666665
+INIPD00,indianapolis police,IN,Midwest 250-500k,already rebuilt,8,2,FALSE,NA
+KS08703,wichita police department,KS,Midwest 250-500k,strong,8,2,FALSE,NA
+MN02711,minneapolis police department,MN,Midwest 250-500k,strong,8,2,FALSE,NA
+MN06209,st. paul police department,MN,Midwest 250-500k,strong,8,2,TRUE,4
+MO09500,st. louis county police dept,MO,Midwest 250-500k,strong,8,2,TRUE,4
+MOKPD00,kansas city police department,MO,Midwest 250-500k,already rebuilt,8,2,FALSE,NA
+MOSPD00,st. louis (city) police dept,MO,Midwest 250-500k,already rebuilt,8,2,FALSE,NA
+NB02802,omaha police dept,NE,Midwest 250-500k,already rebuilt,8,2,FALSE,NA
+CT00093,new haven police department,CT,Northeast 100-250k,strong,13,3,FALSE,NA
+MA00718,springfield police department,MA,Northeast 100-250k,strong,13,3,FALSE,NA
+MA01460,worcester police department,MA,Northeast 100-250k,strong,13,3,TRUE,4.333333333333333
+NJ01608,paterson police,NJ,Northeast 100-250k,strong,13,3,FALSE,NA
+NJ02004,elizabeth police,NJ,Northeast 100-250k,usable,13,3,FALSE,NA
+NY00101,albany police department,NY,Northeast 100-250k,strong,13,3,FALSE,NA
+NY01400,erie county sheriff's office,NY,Northeast 100-250k,strong,13,3,FALSE,NA
+NY01451,amherst town police department,NY,Northeast 100-250k,strong,13,3,TRUE,4.333333333333333
+NY03300,onondaga county sheriff's office,NY,Northeast 100-250k,strong,13,3,FALSE,NA
+NY03301,syracuse police department,NY,Northeast 100-250k,strong,13,3,FALSE,NA
+NY04500,saratoga county sheriff's office,NY,Northeast 100-250k,usable,13,3,FALSE,NA
+PA03901,allentown police department,PA,Northeast 100-250k,strong,13,3,FALSE,NA
+RI00409,providence police department,RI,Northeast 100-250k,strong,13,3,TRUE,4.333333333333333
+NJNPD00,newark police,NJ,Northeast 250-500k,already rebuilt,3,2,TRUE,1.5
+NY01401,buffalo police department,NY,Northeast 250-500k,strong,3,2,TRUE,1.5
+PAPPD00,pittsburgh police department,PA,Northeast 250-500k,usable,3,2,FALSE,NA
+FL00500,brevard county sheriff's office,FL,South 100-250k,usable,38,7,FALSE,NA
+FL00600,broward county sheriff's office,FL,South 100-250k,already rebuilt,38,7,FALSE,NA
+FL00603,fort lauderdale police department,FL,South 100-250k,strong,38,7,FALSE,NA
+FL00605,hollywood police department,FL,South 100-250k,strong,38,7,FALSE,NA
+FL01304,hialeah police department,FL,South 100-250k,usable,38,7,FALSE,NA
+FL04100,manatee county sheriff's office,FL,South 100-250k,strong,38,7,FALSE,NA
+FL04804,orlando police department,FL,South 100-250k,already rebuilt,38,7,FALSE,NA
+FL05100,pasco county sheriff's office,FL,South 100-250k,strong,38,7,FALSE,NA
+FL05203,clearwater police department,FL,South 100-250k,strong,38,7,FALSE,NA
+FL05214,st. petersburg police department,FL,South 100-250k,strong,38,7,FALSE,NA
+FL05300,polk county sheriff's office,FL,South 100-250k,usable,38,7,TRUE,5.428571428571429
+FL05900,seminole county sheriff's office,FL,South 100-250k,strong,38,7,FALSE,NA
+FL06400,volusia county sheriff's office,FL,South 100-250k,strong,38,7,TRUE,5.428571428571429
+GA03101,clayton county police department,GA,South 100-250k,usable,38,7,FALSE,NA
+GA06013,fulton county police department,GA,South 100-250k,usable,38,7,FALSE,NA
+KY03402,lexington division of police,KY,South 100-250k,strong,38,7,FALSE,NA
+LA00901,shreveport police department,LA,South 100-250k,usable,38,7,FALSE,NA
+LA01700,east baton rouge parish sheriff's office,LA,South 100-250k,usable,38,7,TRUE,5.428571428571429
+LA01702,baton rouge police department,LA,South 100-250k,strong,38,7,TRUE,5.428571428571429
+MD01401,howard county police department,MD,South 100-250k,usable,38,7,FALSE,NA
+NC02600,cumberland county sheriff's office,NC,South 100-250k,strong,38,7,TRUE,5.428571428571429
+NC03402,winston-salem police department,NC,South 100-250k,usable,38,7,FALSE,NA
+NC04102,greensboro police department,NC,South 100-250k,strong,38,7,FALSE,NA
+SC03200,lexington county sheriff's office,SC,South 100-250k,usable,38,7,TRUE,5.428571428571429
+SC04000,richland county sheriff's office,SC,South 100-250k,usable,38,7,FALSE,NA
+SC04200,spartanburg county sheriff's office,SC,South 100-250k,usable,38,7,FALSE,NA
+TX04306,plano police department,TX,South 100-250k,usable,38,7,FALSE,NA
+TX05711,garland police department,TX,South 100-250k,usable,38,7,FALSE,NA
+TX10115,pasadena police department,TX,South 100-250k,usable,38,7,FALSE,NA
+TX17000,montgomery county sheriff's office,TX,South 100-250k,usable,38,7,FALSE,NA
+VA02101,chesterfield county police department,VA,South 100-250k,usable,38,7,FALSE,NA
+VA04301,henrico county division of police,VA,South 100-250k,usable,38,7,FALSE,NA
+VA09900,alexandria police department,VA,South 100-250k,usable,38,7,FALSE,NA
+VA10300,chesapeake police department,VA,South 100-250k,usable,38,7,FALSE,NA
+VA11100,hampton police department,VA,South 100-250k,strong,38,7,FALSE,NA
+VA11600,newport news police department,VA,South 100-250k,strong,38,7,FALSE,NA
+VA12000,portsmouth police department,VA,South 100-250k,usable,38,7,FALSE,NA
+VA12200,richmond police department,VA,South 100-250k,strong,38,7,TRUE,5.428571428571429
+FL01306,miami police department,FL,South 250-500k,strong,18,4,FALSE,NA
+FL02902,tampa police department,FL,South 250-500k,strong,18,4,FALSE,NA
+FL04800,orange county sheriff's office,FL,South 250-500k,already rebuilt,18,4,FALSE,NA
+FL05000,palm beach county sheriff's office,FL,South 250-500k,strong,18,4,FALSE,NA
+FL05200,pinellas county sheriff's office,FL,South 250-500k,strong,18,4,FALSE,NA
+GA03302,cobb county police department,GA,South 250-500k,already rebuilt,18,4,TRUE,4.5
+GA04402,dekalb county police department,GA,South 250-500k,usable,18,4,FALSE,NA
+GA06702,gwinnett county police department,GA,South 250-500k,usable,18,4,FALSE,NA
+GAAPD00,atlanta police department,GA,South 250-500k,already rebuilt,18,4,FALSE,NA
+KY05602,louisville pd,KY,South 250-500k,usable,18,4,TRUE,4.5
+LA02600,jefferson parish sheriff's office,LA,South 250-500k,already rebuilt,18,4,TRUE,4.5
+MD00202,anne arundel county police department,MD,South 250-500k,usable,18,4,FALSE,NA
+NC06001,charlotte - mecklenburg police department,NC,South 250-500k,already rebuilt,18,4,FALSE,NA
+OK05506,oklahoma city police department,OK,South 250-500k,already rebuilt,18,4,FALSE,NA
+OK07205,tulsa police department,OK,South 250-500k,already rebuilt,18,4,FALSE,NA
+TX22701,austin police department,TX,South 250-500k,already rebuilt,18,4,FALSE,NA
+VA11700,norfolk police department,VA,South 250-500k,strong,18,4,FALSE,NA
+VA12800,virginia beach police department,VA,South 250-500k,strong,18,4,TRUE,4.5
+AK00101,anchorage police department,AK,West 100-250k,already rebuilt,24,4,FALSE,NA
+CA00100,alameda county sheriff's office,CA,West 100-250k,usable,24,4,TRUE,6
+CA00105,fremont police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA01000,fresno county sheriff's office,CA,West 100-250k,strong,24,4,FALSE,NA
+CA01925,glendale police department,CA,West 100-250k,strong,24,4,FALSE,NA
+CA01933,inglewood police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA01972,torrance police department,CA,West 100-250k,strong,24,4,TRUE,6
+CA03008,fullerton police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA03009,garden grove police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA03010,huntington beach police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA03015,orange police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA03702,chula vista police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA03706,escondido police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA03710,oceanside police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CA04300,santa clara county sheriff's office,CA,West 100-250k,usable,24,4,FALSE,NA
+CA05000,stanislaus county sheriff's office,CA,West 100-250k,usable,24,4,FALSE,NA
+CA05002,modesto police department,CA,West 100-250k,strong,24,4,FALSE,NA
+CA05400,tulare county sheriff's office,CA,West 100-250k,usable,24,4,FALSE,NA
+CA05604,oxnard police department,CA,West 100-250k,usable,24,4,FALSE,NA
+CO00101,aurora police department,CO,West 100-250k,strong,24,4,TRUE,6
+CO00300,arapahoe county sheriff's office,CO,West 100-250k,usable,24,4,FALSE,NA
+CO03004,lakewood police department,CO,West 100-250k,usable,24,4,FALSE,NA
+OR00300,clackamas county sheriff's office,OR,West 100-250k,usable,24,4,TRUE,6
+UT01803,salt lake city police department,UT,West 100-250k,usable,24,4,FALSE,NA
+CA00109,oakland police department,CA,West 250-500k,usable,12,3,FALSE,NA
+CA01005,fresno police department,CA,West 250-500k,already rebuilt,12,3,FALSE,NA
+CA01941,long beach police department,CA,West 250-500k,strong,12,3,FALSE,NA
+CA03000,orange cnty sheriffs dept,CA,West 250-500k,strong,12,3,FALSE,NA
+CA03001,anaheim police department,CA,West 250-500k,already rebuilt,12,3,FALSE,NA
+CA03019,santa ana police department,CA,West 250-500k,strong,12,3,FALSE,NA
+CA03404,sacramento police department,CA,West 250-500k,already rebuilt,12,3,FALSE,NA
+CO02101,colorado springs police department,CO,West 250-500k,already rebuilt,12,3,TRUE,4
+CODPD00,denver police department,CO,West 250-500k,already rebuilt,12,3,TRUE,4
+OR02602,portland police bureau,OR,West 250-500k,already rebuilt,12,3,FALSE,NA
+UT01800,unified police department of greater salt lake,UT,West 250-500k,strong,12,3,FALSE,NA
+WA03100,snohomish county sheriff's office,WA,West 250-500k,strong,12,3,TRUE,4
+CA01900,los angeles county sheriff's office,CA,certainty,strong,NA,NA,TRUE,1
+CA01942,los angeles police department,CA,certainty,already rebuilt,NA,NA,TRUE,1
+CA03400,sacramento county sheriff's office,CA,certainty,already rebuilt,NA,NA,TRUE,1
+CA03700,san diego county sheriff's office,CA,certainty,already rebuilt,NA,NA,TRUE,1
+CA03711,san diego police department,CA,certainty,already rebuilt,NA,NA,TRUE,1
+CA03801,san francisco police department,CA,certainty,already rebuilt,NA,NA,TRUE,1
+CA04313,san jose police department,CA,certainty,already rebuilt,NA,NA,TRUE,1
+DCMPD00,washington metropolitan police department,DC,certainty,already rebuilt,NA,NA,TRUE,1
+FL01300,miami-dade (county) police department,FL,certainty,already rebuilt,NA,NA,TRUE,1
+FL02900,hillsborough county sheriff's office,FL,certainty,strong,NA,NA,TRUE,1
+ILCPD00,chicago police dept,IL,certainty,already rebuilt,NA,NA,TRUE,1
+LANPD00,new orleans police department,LA,certainty,strong,NA,NA,TRUE,1
+MD00301,baltimore county police department,MD,certainty,usable,NA,NA,TRUE,1
+MD01604,montgomery county police department,MD,certainty,strong,NA,NA,TRUE,1
+MD01721,prince george's county police department,MD,certainty,strong,NA,NA,TRUE,1
+MDBPD00,baltimore police department,MD,certainty,usable,NA,NA,TRUE,1
+NY03030,new york city police department,NY,certainty,already rebuilt,NA,NA,TRUE,1
+OHCLP00,cleveland police department,OH,certainty,strong,NA,NA,TRUE,1
+OHCOP00,columbus police department,OH,certainty,already rebuilt,NA,NA,TRUE,1
+PAPEP00,philadelphia police department,PA,certainty,already rebuilt,NA,NA,TRUE,1
+TX10100,harris county sheriff's office,TX,certainty,already rebuilt,NA,NA,TRUE,1
+TXDPD00,dallas police department,TX,certainty,already rebuilt,NA,NA,TRUE,1
+TXHPD00,houston police department,TX,certainty,already rebuilt,NA,NA,TRUE,1
+TXSPD00,san antonio police department,TX,certainty,already rebuilt,NA,NA,TRUE,1
+VA02901,fairfax county police department,VA,certainty,usable,NA,NA,TRUE,1
+WA01700,king county sheriff's office,WA,certainty,strong,NA,NA,TRUE,1
+WASPD00,seattle police department,WA,certainty,already rebuilt,NA,NA,TRUE,1
+WIMPD00,milwaukee police department,WI,certainty,already rebuilt,NA,NA,TRUE,1

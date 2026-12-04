@@ -4,10 +4,10 @@ Annual counts of people shot and killed by on-duty police, by agency, going back
 
 ## Do police kill more people now than before 1995?
 
-A pre-registered study (paper in preparation) answers this for the same agencies in both eras. The [protocol](https://doi.org/10.5281/zenodo.24248721) was deposited before most of the data were collected. It defined a stratified random sample of agencies that served at least 100,000 people in 1985–94 and have a searchable local newspaper archive. Each agency's deaths before 1995 were rebuilt from newspapers and department records, then compared with its own deaths in 2015–2025. Fifty-two agencies enter the comparison.
+A pre-registered study (paper in preparation) answers this for the same agencies in both eras. The [protocol](https://doi.org/10.5281/zenodo.24248721) was deposited before most of the data were collected. It defined a stratified random sample of agencies that served at least 100,000 people in 1985–94 and have a searchable local newspaper archive. Each agency's deaths before 1995 were rebuilt from newspapers and department records, then compared with its own deaths in 2015–2025. Fifty-four of the 56 drawn agencies enter the comparison, and the 52 that killed anyone in either era form the analytic sample.
 
-- **Counted by deaths, there is no clear change.** The pooled ratio of recent to early deaths per year is 0.97 (95% CI 0.69–1.35). New York, Chicago, and Los Angeles kill far fewer people than they did, and they dominate the total.
-- **Counted by agencies, the typical agency kills about twice as many people a year now:** a ratio of 2.01 (1.40–2.89). This holds across every sensitivity check.
+- **Counted by deaths, there is no clear change.** The pre-registered pooled ratio (a fixed-effects Poisson) is 0.97 (95% CI 0.69–1.35); the ratio of total deaths per year, recent over early, is 1.12 (0.81–1.54). The two differ because the Poisson gives more weight to agencies observed longer. New York, Chicago, and Los Angeles kill far fewer people than they did, and they dominate the total.
+- **Counted by agencies, the typical agency kills about twice as many people a year now:** a ratio of 2.01 (1.40–2.89). This holds across every pre-registered sensitivity check, though its interval would include 1 if the newspapers missed as few as one or two early deaths in every agency.
 - **The SHR's coverage collapsed.** It recorded 94% of the deaths counted here before 1995, but only 56% since 2015. A trend built on the SHR alone overstates the decline.
 
 ![Pooled and typical-agency ratios](output/figures/fig2_estimates.png)
@@ -31,6 +31,8 @@ You need R (≥ 4.3) and the packages `tidyverse`, `here`, `janitor`, `digest`, 
 python tools/fetch_mpv/fetch_mpv.py   # optional: a newer MPV snapshot
 Rscript scripts/00_run_all.R
 ```
+
+Each run records the R and package versions it used in [`output/session_info.txt`](output/session_info.txt). The published outputs were produced with the versions listed there.
 
 | Scripts | What they do |
 |---|---|
