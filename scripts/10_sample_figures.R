@@ -22,7 +22,7 @@
 #   - output/tables/sample_estimates.csv  -- 09: estimates and sensitivity runs
 #   - output/tables/sample_shr_undercount.csv -- 09: SHR share by era
 #   - output/tables/era_series.csv        -- 07: agency-year counts
-#   - output/agency_year_panel.csv        -- 05: SHR counts in every year
+#   - output/agency_year_panel.csv        -- 05: SHR and Fatal Encounters counts
 #   - data/raw/35158-0001-Data.rda        -- LEAIC 2012: agency coordinates
 #     (not redistributed, see data/README.md)
 #
@@ -36,6 +36,8 @@
 #   - output/tables/sample_trend_index.csv -- the Fig 5 index
 #   - output/tables/sample_figure_captions.csv -- each figure's title, subtitle
 #     and note, for the manuscript captions
+#   - output/tables/sample_trend_index_fe.csv -- Fig 5's Fatal Encounters
+#     years (2000-14): index and SHR share (not pre-registered)
 #
 # Runtime: < 30 sec
 # ==============================================================================
@@ -97,12 +99,16 @@ N_LARGE      <- 10          # Fig 3 title: the largest vs. the rest
 PSEUDO_SIGMA <- 0.02        # pseudo-log axis: linear below ~0.02 per 100k, so zeros show
 RATE_BREAKS  <- c(0, 0.05, 0.1, 0.2, 0.5, 1, 2)
 FIG_WIDTH    <- 6.5
+# Fig 5 gap years: Fatal Encounters in its own model (not pre-registered)
+FE_GAP_YEARS <- 2000:(min(INDEX_RECENT) - 1)   # FE's first year to the year before the recent era
+FE_DRIFT_TOL <- 0.15        # max log-point shift the overlay model may cause in era years
 
 direction_colors <- c("Fewer now" = source_colors[["Hand-built (Nix)"]],
                       "About the same" = "grey55",
                       "More now" = "#b5462f")
 estimand_colors <- c("pooled" = "grey25", "typical agency" = newspaper_color)
 shr_color <- source_colors[["FBI SHR"]]
+fe_color  <- "grey35"     # Fatal Encounters gap years in Fig 5
 
 #' Short agency label, e.g. "Chicago", "Harris Co. SO", "Fairfax Co. PD"
 #' @param name lower-case agency name; @param state postal code
@@ -423,6 +429,10 @@ save_both(p_dumbbell, "fig4_then_vs_now", height = 1.8 + 0.17 * nrow(dumbbell),
 # SHR's coverage differs too much across agencies for a shared baseline.
 # Middle: the SHR's share of the deaths counted here, year by year, over
 # agency-years with both a count and an SHR filing (NA = not filed), as in 09.
+# Gap years (not pre-registered): Fatal Encounters, the only agency-level count
+# for 2000-14, in its own model so the era index and every estimate stay as
+# they were. FE was built retrospectively from news reports and is thinner in
+# its early years, so these years are drawn dashed and enter no estimate.
 idx_ids <- informative |> select(agency_id, w)
 stopifnot(!anyNA(idx_ids$w))
 own <- series |>
@@ -436,27 +446,69 @@ stopifnot(!anyDuplicated(own[c("agency_id", "year")]),
 
 ref_year <- max(INDEX_EARLY)
 fml <- as.formula(sprintf("y ~ i(year, ref = %d) | agency_id", ref_year))
-m_idx <- fepois(fml, data = own, weights = ~w, cluster = ~agency_id, notes = FALSE)
-stopifnot(nobs(m_idx) == nrow(own))
 
-trend <- as_tibble(coeftable(m_idx), rownames = "term") |>
-  transmute(year = as.integer(str_extract(term, "\\d{4}$")), est = Estimate, se = `Std. Error`) |>
-  bind_rows(tibble(year = ref_year, est = 0, se = 0)) |>
-  arrange(year)
-# A year fixest drops (collinear or separated) would vanish silently
-stopifnot(nrow(trend) == n_distinct(own$year))
-# Base 100 = the geometric mean of the 1985-94 year effects
-base <- mean(trend$est[trend$year %in% INDEX_BASE])
+#' Year index from a weighted Poisson fit with agency fixed effects
+#' @param dat agency-year rows with agency_id, year, y, w
+#' @return tibble of year, est, se (log points vs. ref_year)
+fit_year_index <- function(dat) {
+  m <- fepois(fml, data = dat, weights = ~w, cluster = ~agency_id, notes = FALSE)
+  stopifnot(nobs(m) == nrow(dat))
+  out <- as_tibble(coeftable(m), rownames = "term") |>
+    transmute(year = as.integer(str_extract(term, "\\d{4}$")), est = Estimate, se = `Std. Error`) |>
+    bind_rows(tibble(year = ref_year, est = 0, se = 0)) |>
+    arrange(year)
+  # A year fixest drops (collinear or separated) would vanish silently
+  stopifnot(nrow(out) == n_distinct(dat$year))
+  out
+}
+
+#' Base 100 = the geometric mean of the 1985-94 year effects; t(agencies - 1)
+#' CIs because few clusters inform the early years, as in 07
+scale_index <- function(idx, n_by_year) {
+  base <- mean(idx$est[idx$year %in% INDEX_BASE])
+  idx |>
+    left_join(n_by_year, by = "year") |>
+    mutate(crit = qt(0.975, df = pmax(agencies - 1, 1)),
+           index = 100 * exp(est - base),
+           lo = 100 * exp(est - base - crit * se),
+           hi = 100 * exp(est - base + crit * se))
+}
+
 agencies_by_year <- own |> count(year, name = "agencies")
-trend <- trend |>
-  left_join(agencies_by_year, by = "year") |>
-  # Few clusters inform the early years: t(agencies - 1), as in 07
-  mutate(crit = qt(0.975, df = pmax(agencies - 1, 1)),
-         index = 100 * exp(est - base),
-         lo = 100 * exp(est - base - crit * se),
-         hi = 100 * exp(est - base + crit * se),
-         segment = if_else(year %in% INDEX_EARLY, "early", "recent"))
+trend <- fit_year_index(own) |>
+  scale_index(agencies_by_year) |>
+  mutate(segment = if_else(year %in% INDEX_EARLY, "early", "recent"))
 stopifnot(!anyNA(trend$agencies))
+
+# FE agency-years for the same agencies. NA n_fe = FE name never linked: drop, not zero
+fe_rows <- read_csv(here("output", "agency_year_panel.csv"), show_col_types = FALSE,
+                    col_select = c(agency_id, year, n_fe, n_fe_flagged, n_shr)) |>
+  mutate(agency_id = toupper(str_squish(agency_id))) |>
+  filter(year %in% FE_GAP_YEARS, !is.na(n_fe))
+stopifnot(!anyNA(fe_rows$n_fe_flagged))
+fe_rows <- fe_rows |>
+  # Flagged: FE's description suggests off-duty, self-inflicted or accidental
+  transmute(agency_id, year, y = n_fe - n_fe_flagged, n_shr) |>
+  inner_join(idx_ids |> mutate(agency_id = toupper(str_squish(agency_id))), by = "agency_id") |>
+  # idx_ids also holds informative agencies that own drops (all-zero counts)
+  filter(agency_id %in% toupper(own$agency_id))
+stopifnot(!anyDuplicated(fe_rows[c("agency_id", "year")]), all(fe_rows$y >= 0))
+
+fe_agencies <- fe_rows |> count(year, name = "agencies")
+trend_fe <- own |>
+  mutate(agency_id = toupper(str_squish(agency_id))) |>
+  select(agency_id, year, y, w) |>
+  bind_rows(fe_rows |> select(agency_id, year, y, w)) |>
+  fit_year_index() |>
+  scale_index(bind_rows(agencies_by_year, fe_agencies))
+# Adding the FE years re-estimates the agency effects, so the era years can move
+fe_drift <- trend_fe |>
+  filter(!year %in% FE_GAP_YEARS) |>
+  inner_join(trend |> select(year, index_main = index), by = "year") |>
+  summarise(max_abs = max(abs(log(index / index_main))))
+stopifnot(fe_drift$max_abs < FE_DRIFT_TOL)
+gap_fe <- trend_fe |> filter(year %in% FE_GAP_YEARS)
+stopifnot(!anyNA(gap_fe$agencies), nrow(gap_fe) == length(FE_GAP_YEARS))
 
 coverage <- own |>
   filter(!is.na(n_shr), year <= SHR_LAST) |>
@@ -472,29 +524,41 @@ stopifnot(nrow(shr_early) == 1, nrow(shr_recent) == 1)
 cov_era <- coverage |> group_by(segment) |> summarise(share = sum(shr_deaths) / sum(deaths))
 stopifnot(abs(cov_era$share[cov_era$segment == "early"] - shr_early$shr_share) < 1e-3,
           abs(cov_era$share[cov_era$segment == "recent"] - shr_recent$shr_share) < 1e-3)
+# Gap years: the SHR's count over FE's, in agency-years the agency filed
+coverage_fe <- fe_rows |>
+  filter(!is.na(n_shr)) |>
+  group_by(year) |>
+  summarise(agencies = n(), deaths = sum(y), shr_deaths = sum(n_shr), .groups = "drop") |>
+  mutate(share = shr_deaths / deaths)
+stopifnot(all(coverage_fe$deaths > 0))
 
 gap <- c(max(INDEX_EARLY) + 0.5, min(INDEX_RECENT) - 0.5)
 x_lim <- c(min(INDEX_EARLY) - 0.5, max(INDEX_RECENT) + 0.5)
 x_breaks <- seq(min(INDEX_EARLY), max(INDEX_RECENT), 5)
 gap_layer <- annotate("rect", xmin = gap[1], xmax = gap[2], ymin = -Inf, ymax = Inf,
                       fill = "grey93")
-y_top <- max(trend$hi) * 1.05
+y_top <- max(c(trend$hi, gap_fe$hi)) * 1.05
 recent_mean <- exp(mean(log(trend$index[trend$year %in% INDEX_RECENT])))
 count_color <- source_colors[["Hand-built (Nix)"]]
+fe_span <- sprintf("%d–%s", min(FE_GAP_YEARS), str_sub(max(FE_GAP_YEARS), 3, 4))
 
 p_trend <- ggplot(trend, aes(year)) +
   # A log axis cannot take -Inf, so this panel's shading starts just above zero
   annotate("rect", xmin = gap[1], xmax = gap[2], ymin = 1e-3, ymax = Inf, fill = "grey93") +
-  annotate("text", x = mean(gap), y = y_top, size = 3, color = "grey40", vjust = 1,
-           label = sprintf("Not rebuilt for the sample\n(%d–%d)", max(INDEX_EARLY) + 1,
-                           min(INDEX_RECENT) - 1)) +
+  annotate("text", x = mean(gap), y = y_top, size = 2.8, color = "grey30", vjust = 1,
+           label = sprintf("Not rebuilt, %d–%d\nDashed: Fatal Encounters",
+                           max(INDEX_EARLY) + 1, min(INDEX_RECENT) - 1)) +
   geom_hline(yintercept = 100, color = "grey70", linewidth = 0.4) +
   geom_ribbon(aes(ymin = lo, ymax = hi, group = segment), fill = count_color, alpha = 0.18) +
   geom_line(aes(y = index, group = segment), color = count_color, linewidth = 0.9) +
   geom_point(aes(y = index), color = count_color, size = 1.5) +
+  geom_ribbon(data = gap_fe, aes(ymin = lo, ymax = hi), fill = fe_color, alpha = 0.12) +
+  geom_line(data = gap_fe, aes(y = index), color = fe_color, linewidth = 0.7, linetype = "22") +
+  geom_point(data = gap_fe, aes(y = index), color = fe_color, size = 1.2, shape = 21,
+             fill = "white") +
   scale_x_continuous(breaks = x_breaks, limits = x_lim) +
   scale_y_continuous(trans = "log2", breaks = c(25, 50, 100, 200, 400, 800)) +
-  coord_cartesian(ylim = c(min(trend$lo) * 0.95, y_top)) +
+  coord_cartesian(ylim = c(min(c(trend$lo, gap_fe$lo)) * 0.95, y_top)) +
   labs(x = NULL, y = sprintf("Deaths a year\n(%d–%s = 100, log scale)", min(INDEX_BASE),
                              str_sub(max(INDEX_BASE), 3, 4)),
        title = str_wrap(sprintf(paste0(
@@ -509,9 +573,13 @@ p_trend <- ggplot(trend, aes(year)) +
          "have counts, and those ran far higher, so the pre-registered pooled ratio over 1970–94 is %s. ",
          "Middle: the SHR's count as a share of the count used here, in years the agency filed ",
          "(Florida agencies file none). Bottom: the number of agencies with a count in each year. ",
-         "The years %d–%d were not rebuilt."),
+         "The years %d–%d were not rebuilt. The dashed series there, which was not pre-registered ",
+         "and enters no estimate, uses Fatal Encounters' fatal police shootings for the same agencies ",
+         "in %s, fit in a separate model; Fatal Encounters was compiled retrospectively and is likely ",
+         "least complete in its earliest years."),
          n_distinct(own$agency_id), min(INDEX_BASE), str_sub(max(INDEX_BASE), 3, 4), recent_mean,
-         fmt_est(pc$est, pc$ci_lo, pc$ci_hi), max(INDEX_EARLY) + 1, min(INDEX_RECENT) - 1), 100)) +
+         fmt_est(pc$est, pc$ci_lo, pc$ci_hi), max(INDEX_EARLY) + 1, min(INDEX_RECENT) - 1,
+         fe_span), 100)) +
   theme_project() +
   theme(plot.title.position = "plot", plot.subtitle = element_text(size = 9),
         axis.text.x = element_blank())
@@ -521,23 +589,31 @@ p_cov <- ggplot(coverage, aes(year, share)) +
   geom_hline(yintercept = 1, color = "grey70", linewidth = 0.4) +
   geom_line(aes(group = segment), color = shr_color, linewidth = 0.8) +
   geom_point(color = shr_color, size = 1.5) +
+  geom_line(data = coverage_fe, color = fe_color, linewidth = 0.7, linetype = "22") +
+  geom_point(data = coverage_fe, color = fe_color, size = 1.2, shape = 21, fill = "white") +
   scale_x_continuous(breaks = x_breaks, limits = x_lim) +
-  scale_y_continuous(labels = scales::percent, limits = c(0, max(1.05, max(coverage$share))),
+  scale_y_continuous(labels = scales::percent,
+                     limits = c(0, max(1.05, coverage$share, coverage_fe$share)),
                      breaks = c(0, 0.5, 1)) +
   labs(x = NULL, y = "SHR share\nof deaths") +
   theme_project(base_size = 10) +
   theme(axis.text.x = element_blank())
 
-p_n <- ggplot(agencies_by_year, aes(year, agencies)) +
+n_both <- bind_rows(agencies_by_year |> mutate(source = "count"),
+                    fe_agencies |> mutate(source = "fe"))
+p_n <- ggplot(n_both, aes(year, agencies, fill = source)) +
   gap_layer +
-  geom_col(fill = "grey60", width = 0.8) +
+  geom_col(width = 0.8) +
+  scale_fill_manual(values = c(count = "grey60", fe = "grey82"), guide = "none") +
   scale_x_continuous(breaks = x_breaks, limits = x_lim) +
   labs(x = NULL, y = "Agencies",
        caption = str_wrap(sprintf(paste0(
          "Counts are hand-built, or WaPo/MPV where 07 splices them in. The SHR share uses agency-years ",
          "where the agency filed (Florida agencies file none) and ends in %d; the drop after 2020 ",
-         "coincides with the FBI's move to NIBRS. The LA County Sheriff's 1985–90 period total has ",
-         "no yearly breakdown and is left out of this figure."), SHR_LAST), 110)) +
+         "coincides with the FBI's move to NIBRS. In %s the share's denominator is Fatal Encounters' ",
+         "count, excluding deaths it describes as off-duty, self-inflicted or accidental. The LA County ",
+         "Sheriff's 1985–90 period total has no yearly breakdown and is left out of this figure."),
+         SHR_LAST, fe_span), 110)) +
   theme_project(base_size = 10) +
   theme(panel.grid.major.x = element_blank(), plot.caption = element_text(hjust = 0, size = 8),
         plot.caption.position = "plot")
@@ -634,6 +710,13 @@ write_csv(trend |>
                                          shr_share = share), by = "year") |>
             mutate(across(where(is.double), \(x) round(x, 4))),
           file.path(tab_dir, "sample_trend_index.csv"))
+write_csv(gap_fe |>
+            select(year, agencies, est, se, index, lo, hi) |>
+            left_join(coverage_fe |> select(year, shr_agency_years = agencies, fe_deaths = deaths,
+                                            shr_deaths, shr_share = share), by = "year") |>
+            mutate(era_year_drift = fe_drift$max_abs,
+                   across(where(is.double), \(x) round(x, 4))),
+          file.path(tab_dir, "sample_trend_index_fe.csv"))
 caption_tbl <- bind_rows(captions)
 stopifnot(nrow(caption_tbl) == 6, !anyNA(caption_tbl$title),
           all(file.exists(file.path(ms_dir, paste0(caption_tbl$figure, ".png")))))
