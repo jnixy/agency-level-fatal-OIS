@@ -567,8 +567,8 @@ p_trend <- ggplot(trend, aes(year)) +
   labs(x = NULL, y = sprintf("Deaths a year\n(%d–%s = 100, log scale)", min(INDEX_BASE),
                              str_sub(max(INDEX_BASE), 3, 4)),
        title = str_wrap(sprintf(paste0(
-         "The SHR's counts equaled %s of these agencies' fatal police shootings before 1995, ",
-         "but only %s since 2015"),
+         "In years agencies filed, the SHR's totals came to %s of the fatal police shootings counted here ",
+         "before 1995, but only %s since 2015"),
          scales::percent(shr_early$shr_share, accuracy = 1),
          scales::percent(shr_recent$shr_share, accuracy = 1)), 62),
        subtitle = str_wrap(sprintf(paste0(
@@ -576,7 +576,8 @@ p_trend <- ggplot(trend, aes(year)) +
          "so that %d–%s equals 100 (log scale), with 95%% CIs from a Poisson model with agency ",
          "fixed effects. They average about %.0f in 2015–25. Before 1985 only a few agencies, mostly large cities, ",
          "have counts, and those ran far higher, so the pre-registered pooled ratio over 1970–94 is %s. ",
-         "Middle: the SHR's count as a share of the count used here, in years the agency filed ",
+         "Middle: the SHR's count as a share of the count used here, in years the agency filed; because the SHR ",
+         "both misses deaths and adds some outside the counting rules, this is not a match rate ",
          "(Florida agencies filed none in 1997–2016). Bottom: the number of agencies with a count in each year. ",
          "The years %d–%d were not rebuilt. The dashed series there, which was not pre-registered ",
          "and enters no estimate, uses Fatal Encounters for the same agencies in %s, fit in a separate ",
