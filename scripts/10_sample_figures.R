@@ -334,6 +334,8 @@ scatter <- informative |>
 n_large_down <- sum(scatter$large & scatter$below)
 n_rest <- sum(!scatter$large)
 n_rest_up <- sum(!scatter$large & scatter$rate_recent > scatter$rate_early)
+n_rate_detect <- sum(scatter$change_rate != "About the same")
+stopifnot(!anyNA(scatter$change_rate))
 rate_lims <- c(0, max(c(scatter$rate_early, scatter$rate_recent)) * 1.1)
 
 p_scatter <- ggplot(scatter, aes(rate_early, rate_recent)) +
@@ -365,8 +367,10 @@ p_scatter <- ggplot(scatter, aes(rate_early, rate_recent)) +
          "%d of the other %d have higher rates (point estimates)"), n_large_down, N_LARGE, n_rest_up, n_rest), 60),
        subtitle = str_wrap(paste0(
          "One point per agency, sized by population served. Departments with high rates before 1995 ",
-         "mostly fell and those with low rates mostly rose. Axes are log-like above 0.05 and ",
-         "linear near zero, so agencies with no deaths in an era sit on the axis."), 92)) +
+         "mostly fell and those with low rates mostly rose. Part of that pattern would appear by chance ",
+         "alone when early counts are small (regression to the mean), although ", n_rate_detect, " of the ",
+         nrow(scatter), " agencies show a statistically detectable change per resident. Axes are log-like ",
+         "above 0.05 and linear near zero, so agencies with no deaths in an era sit on the axis."), 92)) +
   theme_project() +
   theme(plot.title.position = "plot", plot.subtitle = element_text(size = 9),
         legend.position = "inside", legend.position.inside = c(0.98, 0.3),
@@ -538,7 +542,8 @@ x_breaks <- seq(min(INDEX_EARLY), max(INDEX_RECENT), 5)
 gap_layer <- annotate("rect", xmin = gap[1], xmax = gap[2], ymin = -Inf, ymax = Inf,
                       fill = "grey93")
 y_top <- max(c(trend$hi, gap_fe$hi)) * 1.05
-recent_mean <- exp(mean(log(trend$index[trend$year %in% INDEX_RECENT])))
+# Arithmetic mean, as the manuscript text reports for 1970-75, 1985-94, and 2015-25
+recent_mean <- mean(trend$index[trend$year %in% INDEX_RECENT])
 count_color <- source_colors[["Hand-built (Nix)"]]
 fe_span <- sprintf("%d–%s", min(FE_GAP_YEARS), str_sub(max(FE_GAP_YEARS), 3, 4))
 
