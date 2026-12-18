@@ -1342,7 +1342,7 @@ MI25125,MI,Genesee County Sheriff's Office,exact,,4,2
 MI25398,MI,Flint Police Department,seed_reviewed,,9,2
 MI25839,MI,Burton Police Department,exact,,2,2
 MI30130,MI,Hillsdale County Sheriff's Office,exact,,3,2
-MI33519,MI,Lansing Police Department,exact,,5,2
+MI33519,MI,Lansing Police Department,exact,,5,1
 MI34134,MI,Ionia County Sheriff's Office,exact,,4,2
 MI36136,MI,Iron County Sheriff's Office,exact,,1,2
 MI36493,MI,Iron River Police Department,exact,,1,2
@@ -1944,7 +1944,7 @@ NV01399,NV,Nevada Highway Patrol,exact,,13,2
 NV01400,NV,Pershing County Sheriff's Office,exact,,4,2
 NV01600,NV,Washoe County Sheriff's Office,seed_reviewed,,11,2
 NV01601,NV,Reno Police Department,seed_reviewed,,29,1
-NV01602,NV,Sparks Police Department,seed_reviewed,,13,2
+NV01602,NV,Sparks Police Department,seed_reviewed,,13,1
 NVUSM01,NV,U.S. Marshals Service,exact,,2,2
 NY00101,NY,Albany Police Department,exact,,6,2
 NY00501,NY,Auburn Police Department,exact,,2,2

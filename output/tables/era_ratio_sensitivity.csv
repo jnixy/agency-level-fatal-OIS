@@ -1,9 +1,9 @@
 sample,agencies,ratio,ci_lo,ci_hi
-All long-panel agencies (headline),72,0.798,0.583,1.091
-Without newspaper-reconstructed years,16,0.502,0.343,0.735
+All long-panel agencies (headline),73,0.799,0.584,1.091
+Without newspaper-reconstructed years,17,0.504,0.346,0.735
 Only agencies with newspaper-reconstructed years,61,0.991,0.713,1.377
-Only agencies without newspaper-reconstructed years,11,0.49,0.266,0.902
-"All long-panel agencies, newspaper years raised to SHR where higher",72,0.77,0.571,1.038
+Only agencies without newspaper-reconstructed years,12,0.493,0.271,0.898
+"All long-panel agencies, newspaper years raised to SHR where higher",73,0.77,0.572,1.038
 "Only agencies with newspaper years, raised to SHR where higher",61,0.935,0.688,1.271
 "Only agencies with newspaper years, excluding Chicago and LAPD",59,1.299,0.978,1.725
 "Only agencies with newspaper years, excluding Chicago and LAPD, raised to SHR where higher",59,1.19,0.913,1.551

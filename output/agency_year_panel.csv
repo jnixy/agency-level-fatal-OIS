@@ -21099,11 +21099,11 @@ CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALS
 CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2007,,,,2,0,0,,,,2
 CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2008,,,,1,0,0,,,,3
 CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2009,,,,4,0,0,,,,5
-CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2010,,,,1,0,0,,,,2
-CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2011,,,,0,0,0,,,,2
-CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2012,,,,5,2,0,,,,3
-CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2013,,,,2,1,0,2,0,1,1
-CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2014,,,,4,0,0,4,0,0,3
+CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2010,2,FALSE,,1,0,0,,,,2
+CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2011,1,FALSE,,0,0,0,,,,2
+CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2012,4,FALSE,,5,2,0,,,,3
+CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2013,1,FALSE,,2,1,0,2,0,1,1
+CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2014,4,FALSE,,4,0,0,4,0,0,3
 CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2015,4,FALSE,4,4,1,0,4,0,1,4
 CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2016,3,FALSE,3,2,0,0,2,0,0,3
 CA03905,CA03905,Stockton Police Department,CA,local_police,TRUE,stockton_ca,FALSE,2017,1,FALSE,1,1,0,0,1,0,0,1
@@ -23283,11 +23283,11 @@ CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado
 CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2007,,,,0,0,0,,,,0
 CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2008,,,,0,0,0,,,,1
 CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2009,,,,1,0,0,,,,1
-CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2010,,,,1,0,0,,,,2
-CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2011,,,,1,0,0,,,,2
-CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2012,,,,2,0,0,,,,2
-CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2013,,,,0,0,0,0,0,0,0
-CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2014,,,,0,0,0,0,0,0,0
+CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2010,1,FALSE,,1,0,0,,,,2
+CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2011,1,FALSE,,1,0,0,,,,2
+CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2012,3,FALSE,,2,0,0,,,,2
+CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2013,0,FALSE,,0,0,0,0,0,0,0
+CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2014,0,FALSE,,0,0,0,0,0,0,0
 CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2015,2,FALSE,2,2,0,0,2,0,0,2
 CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2016,2,FALSE,2,2,1,0,2,0,0,2
 CO02101,CO02101,Colorado Springs Police Department,CO,local_police,TRUE,colorado_springs_co,FALSE,2017,3,FALSE,3,2,0,0,3,0,0,3
@@ -64434,56 +64434,62 @@ MI41850,MI41850,Kentwood Police Department,MI,local_police,FALSE,,FALSE,2022,,,0
 MI41850,MI41850,Kentwood Police Department,MI,local_police,FALSE,,FALSE,2023,,,0,,,,0,0,0,0
 MI41850,MI41850,Kentwood Police Department,MI,local_police,FALSE,,FALSE,2024,,,0,,,,0,0,0,0
 MI41850,MI41850,Kentwood Police Department,MI,local_police,FALSE,,FALSE,2025,,,,,,,0,0,0,
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1976,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1977,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1978,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1979,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1980,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1981,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1982,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1983,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1984,,,,,,,,,,2
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1985,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1986,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1987,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1988,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1989,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1990,,,,,,,,,,2
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1991,,,,,,,,,,1
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1992,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1993,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1994,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1995,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1996,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1997,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1998,,,,,,,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,1999,,,,,,,,,,1
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2000,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2001,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2002,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2003,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2004,,,,0,0,0,,,,1
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2005,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2006,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2007,,,,1,0,0,,,,1
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2008,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2009,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2010,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2011,,,,2,0,0,,,,2
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2012,,,,0,0,0,,,,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2013,,,,0,0,0,0,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2014,,,,0,0,0,0,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2015,,,1,1,0,0,1,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2016,,,0,0,0,0,0,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2017,,,0,0,0,0,0,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2018,,,0,0,0,0,0,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2019,,,0,0,0,0,0,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2020,,,1,1,0,0,1,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2021,,,0,0,0,0,0,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2022,,,1,,,,1,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2023,,,2,,,,2,0,1,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2024,,,0,,,,0,0,0,0
-MI33519,MI33519,Lansing Police Department,MI,local_police,FALSE,,FALSE,2025,,,,,,,0,0,0,
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1970,1,FALSE,,,,,,,,
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1971,0,FALSE,,,,,,,,
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1972,0,FALSE,,,,,,,,
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1973,0,FALSE,,,,,,,,
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1974,1,FALSE,,,,,,,,
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1975,0,FALSE,,,,,,,,
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1976,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1977,2,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1978,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1979,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1980,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1981,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1982,1,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1983,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1984,2,FALSE,,,,,,,,2
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1985,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1986,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1987,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1988,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1989,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1990,2,FALSE,,,,,,,,2
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1991,1,FALSE,,,,,,,,1
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1992,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1993,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1994,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1995,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1996,1,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1997,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1998,0,FALSE,,,,,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,1999,1,FALSE,,,,,,,,1
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2000,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2001,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2002,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2003,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2004,1,FALSE,,0,0,0,,,,1
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2005,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2006,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2007,1,FALSE,,1,0,0,,,,1
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2008,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2009,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2010,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2011,2,FALSE,,2,0,0,,,,2
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2012,0,FALSE,,0,0,0,,,,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2013,0,FALSE,,0,0,0,0,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2014,0,FALSE,,0,0,0,0,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2015,1,FALSE,1,1,0,0,1,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2016,0,FALSE,0,0,0,0,0,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2017,0,FALSE,0,0,0,0,0,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2018,0,FALSE,0,0,0,0,0,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2019,0,FALSE,0,0,0,0,0,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2020,1,FALSE,1,1,0,0,1,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2021,0,FALSE,0,0,0,0,0,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2022,1,FALSE,1,,,,1,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2023,,,2,,,,2,0,1,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2024,,,0,,,,0,0,0,0
+MI33519,MI33519,Lansing Police Department,MI,local_police,TRUE,lansing_mi,FALSE,2025,,,,,,,0,0,0,
 MI33843,MI33843,Lansing Township Police Department,MI,,FALSE,,FALSE,1977,,,,,,,,,,0
 MI33843,MI33843,Lansing Township Police Department,MI,,FALSE,,FALSE,1981,,,,,,,,,,0
 MI33843,MI33843,Lansing Township Police Department,MI,,FALSE,,FALSE,1983,,,,,,,,,,0
@@ -79858,20 +79864,20 @@ NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,
 NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,1998,,,,,,,,,,1
 NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,1999,,,,,,,,,,0
 NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2000,,,,0,0,0,,,,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2001,,,,0,0,0,,,,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2002,,,,1,0,0,,,,1
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2003,,,,1,0,0,,,,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2004,,,,1,0,0,,,,1
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2005,,,,0,0,0,,,,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2006,,,,0,0,0,,,,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2007,,,,0,0,0,,,,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2008,,,,1,0,1,,,,2
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2009,,,,1,0,0,,,,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2010,,,,2,0,0,,,,2
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2011,,,,0,0,0,,,,1
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2012,,,,0,0,0,,,,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2013,,,,0,0,0,0,0,0,0
-NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2014,,,,1,0,0,1,0,0,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2001,0,FALSE,,0,0,0,,,,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2002,1,FALSE,,1,0,0,,,,1
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2003,1,FALSE,,1,0,0,,,,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2004,0,FALSE,,1,0,0,,,,1
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2005,0,FALSE,,0,0,0,,,,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2006,0,FALSE,,0,0,0,,,,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2007,0,FALSE,,0,0,0,,,,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2008,3,FALSE,,1,0,1,,,,2
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2009,1,FALSE,,1,0,0,,,,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2010,3,FALSE,,2,0,0,,,,2
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2011,1,FALSE,,0,0,0,,,,1
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2012,0,FALSE,,0,0,0,,,,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2013,0,FALSE,,0,0,0,0,0,0,0
+NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2014,1,FALSE,,1,0,0,1,0,0,0
 NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2015,0,FALSE,0,0,0,0,0,0,0,0
 NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2016,1,FALSE,1,1,0,0,1,0,0,0
 NC04102,NC04102,Greensboro Police Department,NC,local_police,TRUE,greensboro_nc,FALSE,2017,1,FALSE,1,1,0,0,1,0,0,1
@@ -91441,55 +91447,55 @@ NV01601,NV01601,Reno Police Department,NV,local_police,TRUE,reno_nv,FALSE,2022,0
 NV01601,NV01601,Reno Police Department,NV,local_police,TRUE,reno_nv,FALSE,2023,,,3,,,,3,0,0,0
 NV01601,NV01601,Reno Police Department,NV,local_police,TRUE,reno_nv,FALSE,2024,,,2,,,,2,0,1,0
 NV01601,NV01601,Reno Police Department,NV,local_police,TRUE,reno_nv,FALSE,2025,,,,,,,2,0,0,
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1976,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1977,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1978,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1979,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1980,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1981,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1982,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1983,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1984,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1985,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1986,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1987,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1988,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1989,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1991,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1992,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1993,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1994,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1995,,,,,,,,,,1
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1996,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1997,,,,,,,,,,1
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1998,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,1999,,,,,,,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2000,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2001,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2002,,,,0,0,0,,,,1
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2003,,,,1,0,0,,,,1
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2004,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2005,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2006,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2007,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2008,,,,0,0,0,,,,
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2009,,,,1,0,0,,,,1
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2010,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2011,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2012,,,,0,0,0,,,,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2013,,,,2,1,0,1,0,0,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2014,,,,1,1,0,1,0,1,1
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2015,,,0,0,0,0,0,0,0,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2016,,,3,1,0,0,1,0,0,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2017,,,1,1,0,0,1,0,0,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2018,,,2,2,0,0,2,0,0,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2019,,,1,1,0,0,1,0,0,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2020,,,2,3,1,0,3,0,1,2
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2021,,,0,0,0,0,0,0,0,0
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2022,,,3,,,,3,0,0,2
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2023,,,1,,,,1,0,0,1
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2024,,,1,,,,1,0,1,1
-NV01602,NV01602,Sparks Police,NV,local_police,FALSE,,FALSE,2025,,,,,,,0,0,0,
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1976,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1977,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1978,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1979,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1980,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1981,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1982,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1983,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1984,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1985,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1986,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1987,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1988,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1989,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1991,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1992,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1993,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1994,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1995,,,,,,,,,,1
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1996,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1997,,,,,,,,,,1
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1998,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,1999,,,,,,,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2000,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2001,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2002,0,FALSE,,0,0,0,,,,1
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2003,1,FALSE,,1,0,0,,,,1
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2004,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2005,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2006,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2007,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2008,0,FALSE,,0,0,0,,,,
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2009,1,FALSE,,1,0,0,,,,1
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2010,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2011,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2012,0,FALSE,,0,0,0,,,,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2013,2,FALSE,,2,1,0,1,0,0,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2014,1,FALSE,,1,1,0,1,0,1,1
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2015,0,FALSE,0,0,0,0,0,0,0,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2016,3,FALSE,3,1,0,0,1,0,0,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2017,1,FALSE,1,1,0,0,1,0,0,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2018,2,FALSE,2,2,0,0,2,0,0,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2019,1,FALSE,1,1,0,0,1,0,0,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2020,2,FALSE,2,3,1,0,3,0,1,2
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2021,0,FALSE,0,0,0,0,0,0,0,0
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2022,3,FALSE,3,,,,3,0,0,2
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2023,,,1,,,,1,0,0,1
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2024,,,1,,,,1,0,1,1
+NV01602,NV01602,Sparks Police Department,NV,local_police,TRUE,sparks_nv,FALSE,2025,,,,,,,0,0,0,
 NVUSM01,NVUSM01,U.S. Marshals Service,NV,federal,FALSE,,FALSE,2000,,,,0,0,0,,,,
 NVUSM01,NVUSM01,U.S. Marshals Service,NV,federal,FALSE,,FALSE,2001,,,,0,0,0,,,,
 NVUSM01,NVUSM01,U.S. Marshals Service,NV,federal,FALSE,,FALSE,2002,,,,0,0,0,,,,
