@@ -42,7 +42,7 @@ The 11 certainty agencies with no usable archive are listed with their SHR, Fata
 | Newspaper years raised to SHR's count where SHR is higher (upper bound) | 0.93 (0.67–1.27) | 1.84 (1.27–2.67) |
 | Excluding paper-stated years | 0.97 (0.68–1.39) | 1.91 (1.34–2.73) |
 | Excluding the four largest departments | 1.39 (1.02–1.88) | 2.10 (1.45–3.04) |
-| Adding the 20 agencies rebuilt before the protocol but not drawn | 1.03 (0.76–1.39) | 1.99 (1.45–2.73) |
+| Adding the 21 agencies rebuilt but not drawn (20 before the protocol, plus Lansing; departure 10) | 1.03 (0.76–1.39) | 1.98 (1.45–2.72) |
 | Excluding the LA County Sheriff | 0.98 (0.69–1.40) | 2.03 (1.41–2.92) |
 
 All of these runs, the rate versions, and the zero-handling and finite-population alternatives are in [`sample_estimates.csv`](../output/tables/sample_estimates.csv). Treating the certainty agencies as fixed rather than as random draws narrows the pooled interval to 0.86–1.09 (counts) and 0.74–0.92 (rates).

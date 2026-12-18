@@ -15,10 +15,10 @@ Excluding the 4 largest departments,pooled,count,48,1.3877,1.0238,1.8809,41
 Excluding the 4 largest departments,pooled,rate,48,1.1722,0.8978,1.5303,41
 Excluding the 4 largest departments,typical agency,count,48,2.0967,1.4456,3.0412,41
 Excluding the 4 largest departments,typical agency,rate,48,1.7784,1.3248,2.3873,41
-Adding the agencies rebuilt before the protocol but not drawn (weight 1; in-frame ones also in their pools),pooled,count,72,1.0262,0.7599,1.3859,64
-Adding the agencies rebuilt before the protocol but not drawn (weight 1; in-frame ones also in their pools),pooled,rate,71,0.8782,0.6589,1.1705,63
-Adding the agencies rebuilt before the protocol but not drawn (weight 1; in-frame ones also in their pools),typical agency,count,72,1.988,1.4482,2.7291,64
-Adding the agencies rebuilt before the protocol but not drawn (weight 1; in-frame ones also in their pools),typical agency,rate,71,1.712,1.3244,2.213,63
+Adding the agencies rebuilt before the protocol but not drawn (weight 1; in-frame ones also in their pools),pooled,count,73,1.0264,0.7605,1.3854,65
+Adding the agencies rebuilt before the protocol but not drawn (weight 1; in-frame ones also in their pools),pooled,rate,72,0.8789,0.6597,1.1709,64
+Adding the agencies rebuilt before the protocol but not drawn (weight 1; in-frame ones also in their pools),typical agency,count,73,1.9819,1.4466,2.7153,65
+Adding the agencies rebuilt before the protocol but not drawn (weight 1; in-frame ones also in their pools),typical agency,rate,72,1.7096,1.3247,2.2063,64
 Excluding LASD (recall deviation),pooled,count,51,0.9833,0.6899,1.4015,44
 Excluding LASD (recall deviation),pooled,rate,51,0.8331,0.5982,1.1603,44
 Excluding LASD (recall deviation),typical agency,count,51,2.0278,1.4095,2.9174,44
