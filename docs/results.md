@@ -118,3 +118,4 @@ These are the departures from protocol v1.0, and the choices the protocol left o
 
    Alternatives to the first three are in [`sample_estimates.csv`](../output/tables/sample_estimates.csv).
 9. **Added analyses:** a run excluding the LA County Sheriff, the finite-population run, two zero-handling runs, and the SHR comparison limited to the same agencies in both eras. Added after the results and not pre-registered: the 1985–94 early era, the capture-recapture run, and police killings per homicide.
+10. **Lansing (MI) joins the non-drawn agencies.** After the protocol was deposited, Lansing PD's own shooting list (1970–2020, from OpenPoliceData) gave it both eras. Lansing was in the frame, but the coverage audit found no in-state paper for it, so it was outside the draw's universe and could not have been sampled. It is added to the run that adds the non-drawn agencies, which now has 21 agencies rather than the protocol's 20. It enters no other estimate.
