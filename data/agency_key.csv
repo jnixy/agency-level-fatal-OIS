@@ -204,6 +204,7 @@ king_county_wa,WA01700,King County Sheriff's Office,WA,sheriff,LEAIC 2012,"King 
 kingsland_ga,GA02001,Kingsland Police Department,GA,local_police,WaPo,
 lafayette_ga,GA14601,LaFayette Police Department,GA,local_police,WaPo,
 lamar_county_ga,GA08500,Lamar County Sheriff's Office,GA,sheriff,LEAIC 2012,
+lansing_mi,MI33519,Lansing Police Department,MI,local_police,WaPo,OpenPoliceData copy of Lansing PD OIS list fills 1970-2014; WaPo fills 2015-22
 laredo_tx,TX24001,Laredo Police Department,TX,local_police,WaPo,
 las_vegas_metro_nv,NV00201,Las Vegas Metropolitan Police Department,NV,local_police,WaPo,
 laurens_county_ga,GA08700,Laurens County Sheriff's Office,GA,sheriff,WaPo,
@@ -369,6 +370,7 @@ south_jordan_ut,UT01818,South Jordan Police Department,UT,local_police,WaPo,
 south_ogden_ut,UT02903,South Ogden Police Department,UT,local_police,WaPo,
 south_salt_lake_ut,UT01804,South Salt Lake Police Department,UT,local_police,WaPo,
 spalding_county_ga,GA12600,Spalding County Sheriff's Office,GA,sheriff,LEAIC 2012,
+sparks_nv,NV01602,Sparks Police Department,NV,local_police,WaPo,Sparks PD OIS list via OpenPoliceData fills 2000-14; WaPo fills 2015-22
 springfield_mo,MO03903,Springfield Police Department,MO,local_police,WaPo,
 st_anthony_mn,MN02720,St. Anthony Police Department,MN,local_police,WaPo,
 st_cloud_mn,MN07304,St. Cloud Police Department,MN,local_police,WaPo,
