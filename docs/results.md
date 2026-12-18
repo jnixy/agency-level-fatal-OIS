@@ -42,7 +42,7 @@ The 11 certainty agencies with no usable archive are listed with their SHR, Fata
 | Newspaper years raised to SHR's count where SHR is higher (upper bound) | 0.93 (0.67–1.27) | 1.84 (1.27–2.67) |
 | Excluding paper-stated years | 0.97 (0.68–1.39) | 1.91 (1.34–2.73) |
 | Excluding the four largest departments | 1.39 (1.02–1.88) | 2.10 (1.45–3.04) |
-| Adding the 20 agencies rebuilt before the protocol but not drawn | 1.03 (0.76–1.39) | 1.99 (1.45–2.73) |
+| Adding the 21 agencies rebuilt but not drawn (20 before the protocol, plus Lansing; departure 10) | 1.03 (0.76–1.39) | 1.98 (1.45–2.72) |
 | Excluding the LA County Sheriff | 0.98 (0.69–1.40) | 2.03 (1.41–2.92) |
 
 All of these runs, the rate versions, and the zero-handling and finite-population alternatives are in [`sample_estimates.csv`](../output/tables/sample_estimates.csv). Treating the certainty agencies as fixed rather than as random draws narrows the pooled interval to 0.86–1.09 (counts) and 0.74–0.92 (rates).
@@ -118,3 +118,4 @@ These are the departures from protocol v1.0, and the choices the protocol left o
 
    Alternatives to the first three are in [`sample_estimates.csv`](../output/tables/sample_estimates.csv).
 9. **Added analyses:** a run excluding the LA County Sheriff, the finite-population run, two zero-handling runs, and the SHR comparison limited to the same agencies in both eras. Added after the results and not pre-registered: the 1985–94 early era, the capture-recapture run, and police killings per homicide.
+10. **Lansing (MI) joins the non-drawn agencies.** After the protocol was deposited, Lansing PD's own shooting list (1970–2020, from OpenPoliceData) gave it both eras. Lansing was in the frame, but the coverage audit found no in-state paper for it, so it was outside the draw's universe and could not have been sampled. It is added to the run that adds the non-drawn agencies, which now has 21 agencies rather than the protocol's 20. It enters no other estimate.

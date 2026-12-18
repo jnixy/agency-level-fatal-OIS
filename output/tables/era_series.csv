@@ -586,6 +586,11 @@ CA03019,Santa Ana Police Department,CA,2022,NA,1,1,hand-built,FALSE,0,NA,NA
 CA03019,Santa Ana Police Department,CA,2023,NA,0,1,WaPo,FALSE,0,NA,NA
 CA03019,Santa Ana Police Department,CA,2024,NA,1,1,WaPo,FALSE,0,NA,NA
 CA03019,Santa Ana Police Department,CA,2025,NA,2,1,MPV,FALSE,NA,NA,NA
+CA03905,Stockton Police Department,CA,2010,NA,2,1,hand-built,FALSE,2,NA,NA
+CA03905,Stockton Police Department,CA,2011,NA,1,1,hand-built,FALSE,2,NA,NA
+CA03905,Stockton Police Department,CA,2012,NA,4,1,hand-built,FALSE,3,NA,NA
+CA03905,Stockton Police Department,CA,2013,NA,1,1,hand-built,FALSE,1,NA,NA
+CA03905,Stockton Police Department,CA,2014,NA,4,1,hand-built,FALSE,3,NA,NA
 CA03905,Stockton Police Department,CA,2015,NA,4,1,hand-built,FALSE,4,NA,NA
 CA03905,Stockton Police Department,CA,2016,NA,3,1,hand-built,FALSE,3,NA,NA
 CA03905,Stockton Police Department,CA,2017,NA,1,1,hand-built,FALSE,1,NA,NA
@@ -646,6 +651,11 @@ CO02101,Colorado Springs Police Department,CO,1996,NA,2,1,hand-built,TRUE,1,NA,N
 CO02101,Colorado Springs Police Department,CO,1997,NA,0,1,hand-built,TRUE,0,NA,NA
 CO02101,Colorado Springs Police Department,CO,1998,NA,0,1,hand-built,TRUE,0,NA,NA
 CO02101,Colorado Springs Police Department,CO,1999,NA,0,1,hand-built,TRUE,0,NA,NA
+CO02101,Colorado Springs Police Department,CO,2010,NA,1,1,hand-built,FALSE,2,NA,NA
+CO02101,Colorado Springs Police Department,CO,2011,NA,1,1,hand-built,FALSE,2,NA,NA
+CO02101,Colorado Springs Police Department,CO,2012,NA,3,1,hand-built,FALSE,2,NA,NA
+CO02101,Colorado Springs Police Department,CO,2013,NA,0,1,hand-built,FALSE,0,NA,NA
+CO02101,Colorado Springs Police Department,CO,2014,NA,0,1,hand-built,FALSE,0,NA,NA
 CO02101,Colorado Springs Police Department,CO,2015,NA,2,1,hand-built,FALSE,2,NA,NA
 CO02101,Colorado Springs Police Department,CO,2016,NA,2,1,hand-built,FALSE,2,NA,NA
 CO02101,Colorado Springs Police Department,CO,2017,NA,3,1,hand-built,FALSE,3,NA,NA
@@ -3719,6 +3729,62 @@ MI82349,Detroit Police Department,MI,2022,NA,5,1,hand-built,FALSE,1,NA,NA
 MI82349,Detroit Police Department,MI,2023,NA,2,1,WaPo,FALSE,5,NA,NA
 MI82349,Detroit Police Department,MI,2024,NA,3,1,WaPo,FALSE,1,NA,NA
 MI82349,Detroit Police Department,MI,2025,NA,1,1,MPV,FALSE,NA,NA,NA
+MI33519,Lansing Police Department,MI,1970,NA,1,1,hand-built,FALSE,NA,NA,NA
+MI33519,Lansing Police Department,MI,1971,NA,0,1,hand-built,FALSE,NA,NA,NA
+MI33519,Lansing Police Department,MI,1972,NA,0,1,hand-built,FALSE,NA,NA,NA
+MI33519,Lansing Police Department,MI,1973,NA,0,1,hand-built,FALSE,NA,NA,NA
+MI33519,Lansing Police Department,MI,1974,NA,1,1,hand-built,FALSE,NA,NA,NA
+MI33519,Lansing Police Department,MI,1975,NA,0,1,hand-built,FALSE,NA,NA,NA
+MI33519,Lansing Police Department,MI,1976,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1977,NA,2,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1978,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1979,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1980,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1981,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1982,NA,1,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1983,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1984,NA,2,1,hand-built,FALSE,2,NA,NA
+MI33519,Lansing Police Department,MI,1985,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1986,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1987,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1988,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1989,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1990,NA,2,1,hand-built,FALSE,2,NA,NA
+MI33519,Lansing Police Department,MI,1991,NA,1,1,hand-built,FALSE,1,NA,NA
+MI33519,Lansing Police Department,MI,1992,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1993,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1994,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1995,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1996,NA,1,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1997,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1998,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,1999,NA,1,1,hand-built,FALSE,1,NA,NA
+MI33519,Lansing Police Department,MI,2000,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2001,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2002,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2003,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2004,NA,1,1,hand-built,FALSE,1,NA,NA
+MI33519,Lansing Police Department,MI,2005,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2006,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2007,NA,1,1,hand-built,FALSE,1,NA,NA
+MI33519,Lansing Police Department,MI,2008,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2009,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2010,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2011,NA,2,1,hand-built,FALSE,2,NA,NA
+MI33519,Lansing Police Department,MI,2012,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2013,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2014,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2015,NA,1,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2016,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2017,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2018,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2019,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2020,NA,1,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2021,NA,0,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2022,NA,1,1,hand-built,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2023,NA,2,1,WaPo,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2024,NA,0,1,WaPo,FALSE,0,NA,NA
+MI33519,Lansing Police Department,MI,2025,NA,0,1,MPV,FALSE,NA,NA,NA
 MN00100,Aitkin County Sheriff's Office,MN,2000,NA,0,1,hand-built,FALSE,0,NA,NA
 MN00100,Aitkin County Sheriff's Office,MN,2001,NA,0,1,hand-built,FALSE,NA,NA,NA
 MN00100,Aitkin County Sheriff's Office,MN,2002,NA,0,1,hand-built,FALSE,NA,NA,NA
@@ -6450,6 +6516,20 @@ NC03201,Durham Police Department,NC,2022,NA,1,1,hand-built,FALSE,1,NA,NA
 NC03201,Durham Police Department,NC,2023,NA,0,1,WaPo,FALSE,0,NA,NA
 NC03201,Durham Police Department,NC,2024,NA,0,1,WaPo,FALSE,0,NA,NA
 NC03201,Durham Police Department,NC,2025,NA,0,1,MPV,FALSE,NA,NA,NA
+NC04102,Greensboro Police Department,NC,2001,NA,0,1,hand-built,FALSE,0,NA,NA
+NC04102,Greensboro Police Department,NC,2002,NA,1,1,hand-built,FALSE,1,NA,NA
+NC04102,Greensboro Police Department,NC,2003,NA,1,1,hand-built,FALSE,0,NA,NA
+NC04102,Greensboro Police Department,NC,2004,NA,0,1,hand-built,FALSE,1,NA,NA
+NC04102,Greensboro Police Department,NC,2005,NA,0,1,hand-built,FALSE,0,NA,NA
+NC04102,Greensboro Police Department,NC,2006,NA,0,1,hand-built,FALSE,0,NA,NA
+NC04102,Greensboro Police Department,NC,2007,NA,0,1,hand-built,FALSE,0,NA,NA
+NC04102,Greensboro Police Department,NC,2008,NA,3,1,hand-built,FALSE,2,NA,NA
+NC04102,Greensboro Police Department,NC,2009,NA,1,1,hand-built,FALSE,0,NA,NA
+NC04102,Greensboro Police Department,NC,2010,NA,3,1,hand-built,FALSE,2,NA,NA
+NC04102,Greensboro Police Department,NC,2011,NA,1,1,hand-built,FALSE,1,NA,NA
+NC04102,Greensboro Police Department,NC,2012,NA,0,1,hand-built,FALSE,0,NA,NA
+NC04102,Greensboro Police Department,NC,2013,NA,0,1,hand-built,FALSE,0,NA,NA
+NC04102,Greensboro Police Department,NC,2014,NA,1,1,hand-built,FALSE,0,NA,NA
 NC04102,Greensboro Police Department,NC,2015,NA,0,1,hand-built,FALSE,0,NA,NA
 NC04102,Greensboro Police Department,NC,2016,NA,1,1,hand-built,FALSE,0,NA,NA
 NC04102,Greensboro Police Department,NC,2017,NA,1,1,hand-built,FALSE,1,NA,NA
@@ -6654,6 +6734,32 @@ NV01601,Reno Police Department,NV,2022,NA,0,1,hand-built,FALSE,0,NA,NA
 NV01601,Reno Police Department,NV,2023,NA,3,1,WaPo,FALSE,0,NA,NA
 NV01601,Reno Police Department,NV,2024,NA,2,1,WaPo,FALSE,0,NA,NA
 NV01601,Reno Police Department,NV,2025,NA,2,1,MPV,FALSE,NA,NA,NA
+NV01602,Sparks Police Department,NV,2000,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2001,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2002,NA,0,1,hand-built,FALSE,1,NA,NA
+NV01602,Sparks Police Department,NV,2003,NA,1,1,hand-built,FALSE,1,NA,NA
+NV01602,Sparks Police Department,NV,2004,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2005,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2006,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2007,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2008,NA,0,1,hand-built,FALSE,NA,NA,NA
+NV01602,Sparks Police Department,NV,2009,NA,1,1,hand-built,FALSE,1,NA,NA
+NV01602,Sparks Police Department,NV,2010,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2011,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2012,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2013,NA,2,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2014,NA,1,1,hand-built,FALSE,1,NA,NA
+NV01602,Sparks Police Department,NV,2015,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2016,NA,3,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2017,NA,1,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2018,NA,2,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2019,NA,1,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2020,NA,2,1,hand-built,FALSE,2,NA,NA
+NV01602,Sparks Police Department,NV,2021,NA,0,1,hand-built,FALSE,0,NA,NA
+NV01602,Sparks Police Department,NV,2022,NA,3,1,hand-built,FALSE,2,NA,NA
+NV01602,Sparks Police Department,NV,2023,NA,1,1,WaPo,FALSE,1,NA,NA
+NV01602,Sparks Police Department,NV,2024,NA,1,1,WaPo,FALSE,1,NA,NA
+NV01602,Sparks Police Department,NV,2025,NA,0,1,MPV,FALSE,NA,NA,NA
 NY01401,Buffalo Police Department,NY,1989,NA,1,1,hand-built,TRUE,2,NA,NA
 NY01401,Buffalo Police Department,NY,1990,NA,1,1,hand-built,TRUE,1,NA,NA
 NY01401,Buffalo Police Department,NY,1991,NA,1,1,hand-built,TRUE,0,NA,NA

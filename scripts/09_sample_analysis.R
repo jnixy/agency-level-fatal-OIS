@@ -103,7 +103,8 @@ CI_Q             <- 1 - CHANGE_ALPHA / 2   # two-sided 95% intervals
 CHECK_TOL        <- 1e-6        # survey vs. fixest point estimates
 WAPO_YEARS       <- 2015:2024   # representativeness: WaPo's full years
 FE_YEARS         <- 2000:2021   # Fatal Encounters' coverage
-N_EXTRA          <- 20          # protocol: rebuilt before the protocol, not drawn
+N_EXTRA          <- 21          # protocol: 20 rebuilt before the protocol, not drawn;
+                                # plus Lansing (MI), added Dec. 2026 (results.md, departure 10)
 USABLE           <- c("strong", "usable", "already rebuilt")  # as in 08c
 MURDER_TYPES     <- c("murder and nonnegligent manslaughter", "murder and non-negligent manslaughter")
 HOMICIDE_LAST    <- 2020        # deaths-per-homicide check: before the FBI's NIBRS switch
@@ -371,7 +372,8 @@ stopifnot(nrow(drawn) == 56, !anyNA(drawn$recall_status),
           all(drawn$agency_id %in% series$agency_id),
           all(names(RECALL_DEVIATIONS) %in% drawn$ori))
 
-# The 20 agencies rebuilt before the protocol that the draw did not select;
+# The 20 agencies rebuilt before the protocol that the draw did not select,
+# plus Lansing (MI), added from OpenPoliceData in Dec. 2026 (a departure);
 # they enter only the sensitivity run that adds them, each with weight 1.
 # The 17 inside the frame are also counted in their strata's pools, so that
 # run counts them twice by construction (it is a convenience-sample check).

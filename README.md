@@ -1,6 +1,6 @@
 # agency-level-fatal-OIS
 
-Annual counts of people shot and killed by on-duty police, by agency, going back as far as the records allow. The hand-built series cover 438 agencies, starting in 1969 for Chicago. They sit beside four national sources: [*The Washington Post*'s Fatal Force](https://github.com/washingtonpost/data-police-shootings) (2015–2024), [Fatal Encounters](https://fatalencounters.org/) (2000–2021), [Mapping Police Violence](https://mappingpoliceviolence.org/) (2013–present), and the FBI's Supplementary Homicide Reports (SHR, 1976–2024). Every series is keyed to the agency's FBI ORI code.
+Annual counts of people shot and killed by on-duty police, by agency, going back as far as the records allow. The hand-built series cover 440 agencies, starting in 1969 for Chicago. They sit beside four national sources: [*The Washington Post*'s Fatal Force](https://github.com/washingtonpost/data-police-shootings) (2015–2024), [Fatal Encounters](https://fatalencounters.org/) (2000–2021), [Mapping Police Violence](https://mappingpoliceviolence.org/) (2013–present), and the FBI's Supplementary Homicide Reports (SHR, 1976–2024). Every series is keyed to the agency's FBI ORI code.
 
 ## Do police kill more people now than before 1995?
 
