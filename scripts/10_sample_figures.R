@@ -225,7 +225,7 @@ p_map <- plot_usmap(regions = "states", exclude = c("AK", "HI"),
        subtitle = str_wrap(sprintf(paste0(
          "Of these, %d have at least five years in each era and %s have too few years before 1995. ",
          "Fill gives each agency's change in deaths per resident (exact Poisson test, p < .05). ",
-         "Markers sit at the LEAIC's point for each agency, so a city and its county overlap."),
+         "Markers sit at each agency's location in the Law Enforcement Agency Identifiers Crosswalk (LEAIC), so a city and its county overlap."),
          nrow(entered), num_word(nrow(agencies) - nrow(entered))), 100)) +
   theme(plot.title = element_text(face = "bold", size = 11),
         plot.subtitle = element_text(size = 8.5),
@@ -286,9 +286,9 @@ est_plot <- bind_rows(main, hom_est) |>
   mutate(estimand_lab = if_else(estimand == "pooled", "Pooled ratio", "Typical-agency ratio"),
          measure_lab = case_when(measure == "count" ~ "Deaths a year",
                                  measure == "rate" ~ "Deaths per resident",
-                                 measure == "per homicide" ~ "Deaths per SHR homicide*"),
+                                 measure == "per homicide" ~ "Deaths per SHR murder victim*"),
          measure_lab = factor(measure_lab, levels = c("Deaths a year", "Deaths per resident",
-                                                      "Deaths per SHR homicide*"))) |>
+                                                      "Deaths per SHR murder victim*"))) |>
   arrange(estimand_lab, measure_lab) |>
   mutate(row = fct_rev(fct_inorder(paste(estimand_lab, measure_lab, sep = "\n"))),
          lab = fmt_est(est, ci_lo, ci_hi))
@@ -311,11 +311,11 @@ p_est <- ggplot(est_plot, aes(est, row, color = estimand)) +
   scale_y_discrete(expand = expansion(add = c(0.6, 0.9))) +
   labs(x = "Ratio, 2015–25 to before 1995 (log scale)", y = NULL,
        title = str_wrap(sprintf(paste0(
-         "Pooled, fatal police shootings are about where they were before 1995 (%.2f); ",
+         "In total, fatal police shootings are about where they were before 1995 (%.2f); ",
          "the typical agency kills about %s as many people a year (%.2f)"),
          pc$est, if (round(tc$est) == 2) "twice" else sprintf("%.1f times", tc$est), tc$est), 62),
        subtitle = str_wrap(sprintf(paste0(
-         "%d agencies in the analytic sample, design-weighted, with 95%% CIs (t on %d df). The pooled ratio weights ",
+         "Estimates cover the %d agencies in the analytic sample, design-weighted, with 95%% CIs (t on %d df). The pooled ratio weights ",
          "agencies by their deaths, so large departments dominate it; the typical-agency ratio ",
          "is the mean of each agency's own log ratio. *Not pre-registered: deaths per SHR murder ",
          "victim, in years the agency filed through 2020 (%d agencies, t on %d df)."),
@@ -334,6 +334,8 @@ scatter <- informative |>
 n_large_down <- sum(scatter$large & scatter$below)
 n_rest <- sum(!scatter$large)
 n_rest_up <- sum(!scatter$large & scatter$rate_recent > scatter$rate_early)
+n_rate_detect <- sum(scatter$change_rate != "About the same")
+stopifnot(!anyNA(scatter$change_rate))
 rate_lims <- c(0, max(c(scatter$rate_early, scatter$rate_recent)) * 1.1)
 
 p_scatter <- ggplot(scatter, aes(rate_early, rate_recent)) +
@@ -361,12 +363,14 @@ p_scatter <- ggplot(scatter, aes(rate_early, rate_recent)) +
   guides(fill = guide_legend(override.aes = list(size = 3.5))) +
   labs(x = "Deaths per 100,000 a year, before 1995", y = "Deaths per 100,000 a year, 2015–25",
        title = str_wrap(sprintf(paste0(
-         "%d of the %d largest departments have lower rates per resident than before 1995; ",
-         "%d of the other %d have higher rates (point estimates)"), n_large_down, N_LARGE, n_rest_up, n_rest), 60),
+         "%s of the %d largest departments have lower rates per resident than before 1995; ",
+         "%d of the other %d have higher rates (point estimates)"), str_to_sentence(num_word(n_large_down)), N_LARGE, n_rest_up, n_rest), 60),
        subtitle = str_wrap(paste0(
          "One point per agency, sized by population served. Departments with high rates before 1995 ",
-         "mostly fell and those with low rates mostly rose. Axes are log-like above 0.05 and ",
-         "linear near zero, so agencies with no deaths in an era sit on the axis."), 92)) +
+         "mostly fell and those with low rates mostly rose. Part of that pattern would appear by chance ",
+         "alone when early counts are small (regression to the mean), although ", n_rate_detect, " of the ",
+         nrow(scatter), " agencies show a statistically detectable change per resident. Axes are log-like ",
+         "above 0.05 and linear near zero, so agencies with no deaths in an era sit on the axis."), 92)) +
   theme_project() +
   theme(plot.title.position = "plot", plot.subtitle = element_text(size = 9),
         legend.position = "inside", legend.position.inside = c(0.98, 0.3),
@@ -538,7 +542,8 @@ x_breaks <- seq(min(INDEX_EARLY), max(INDEX_RECENT), 5)
 gap_layer <- annotate("rect", xmin = gap[1], xmax = gap[2], ymin = -Inf, ymax = Inf,
                       fill = "grey93")
 y_top <- max(c(trend$hi, gap_fe$hi)) * 1.05
-recent_mean <- exp(mean(log(trend$index[trend$year %in% INDEX_RECENT])))
+# Arithmetic mean, as the manuscript text reports for 1970-75, 1985-94, and 2015-25
+recent_mean <- mean(trend$index[trend$year %in% INDEX_RECENT])
 count_color <- source_colors[["Hand-built (Nix)"]]
 fe_span <- sprintf("%d–%s", min(FE_GAP_YEARS), str_sub(max(FE_GAP_YEARS), 3, 4))
 
@@ -562,23 +567,24 @@ p_trend <- ggplot(trend, aes(year)) +
   labs(x = NULL, y = sprintf("Deaths a year\n(%d–%s = 100, log scale)", min(INDEX_BASE),
                              str_sub(max(INDEX_BASE), 3, 4)),
        title = str_wrap(sprintf(paste0(
-         "The SHR recorded %s of these agencies' fatal police shootings before 1995, ",
-         "but only %s since 2015"),
+         "In years agencies filed, the SHR's totals came to %s of the fatal police shootings counted here ",
+         "before 1995, but only %s since 2015"),
          scales::percent(shr_early$shr_share, accuracy = 1),
          scales::percent(shr_recent$shr_share, accuracy = 1)), 62),
        subtitle = str_wrap(sprintf(paste0(
          "Top: deaths a year in the %d agencies of the analytic sample, design-weighted and scaled ",
          "so that %d–%s equals 100 (log scale), with 95%% CIs from a Poisson model with agency ",
-         "fixed effects. They average about %.0f in 2015–25. Before 1985 only a few large cities ",
+         "fixed effects. They average about %.0f in 2015–25. Before 1985 only a few agencies, mostly large cities, ",
          "have counts, and those ran far higher, so the pre-registered pooled ratio over 1970–94 is %s. ",
-         "Middle: the SHR's count as a share of the count used here, in years the agency filed ",
-         "(Florida agencies file none). Bottom: the number of agencies with a count in each year. ",
+         "Middle: the SHR's count as a share of the count used here, in years the agency filed; because the SHR ",
+         "both misses deaths and adds some outside the counting rules, this is not a match rate ",
+         "(Florida agencies filed none in 1997–2016). Bottom: the number of agencies with a count in each year. ",
          "The years %d–%d were not rebuilt. The dashed series there, which was not pre-registered ",
          "and enters no estimate, uses Fatal Encounters for the same agencies in %s, fit in a separate ",
          "model and, in the middle panel, as the denominator; it was compiled retrospectively and is ",
          "likely least complete in its earliest years."),
          n_distinct(own$agency_id), min(INDEX_BASE), str_sub(max(INDEX_BASE), 3, 4), recent_mean,
-         fmt_est(pc$est, pc$ci_lo, pc$ci_hi), max(INDEX_EARLY) + 1, min(INDEX_RECENT) - 1,
+         sprintf("%.2f (95%% CI [%.2f, %.2f])", pc$est, pc$ci_lo, pc$ci_hi), max(INDEX_EARLY) + 1, min(INDEX_RECENT) - 1,
          fe_span), 100)) +
   theme_project() +
   theme(plot.title.position = "plot", plot.subtitle = element_text(size = 9),
@@ -609,7 +615,7 @@ p_n <- ggplot(n_both, aes(year, agencies, fill = source)) +
   labs(x = NULL, y = "Agencies",
        caption = str_wrap(sprintf(paste0(
          "Counts are hand-built, or WaPo/MPV where 07 splices them in. The SHR share uses agency-years ",
-         "where the agency filed (Florida agencies file none) and ends in %d; the drop after 2020 ",
+         "where the agency filed (Florida agencies filed none in 1997–2016) and ends in %d; the drop after 2020 ",
          "coincides with the FBI's move to NIBRS. In %s the share's denominator is Fatal Encounters' ",
          "count, excluding deaths it describes as off-duty, self-inflicted or accidental. The LA County ",
          "Sheriff's 1985–90 period total has no yearly breakdown and is left out of this figure."),
@@ -689,7 +695,7 @@ p_rob <- ggplot(rob, aes(est, run_lab, color = measure_lab)) +
   scale_x_continuous(trans = "log", breaks = c(0.5, 0.75, 1, 1.5, 2, 3),
                      labels = c("0.5", "0.75", "1", "1.5", "2", "3")) +
   labs(x = "Ratio, recent era to early era (log scale, 95% CI)", y = NULL,
-       title = str_wrap(paste0("The typical-agency ratio stays above 1 in every sensitivity run; the pooled ratio ",
+       title = str_wrap(paste0("The typical-agency ratio stays above 1.00 in every sensitivity run; the pooled ratio ",
                                "depends on a few large departments and on the early 1970s"), 70),
        subtitle = str_wrap(paste0(
          "The pooled ratio rises without the four largest departments, and when the early era ",
