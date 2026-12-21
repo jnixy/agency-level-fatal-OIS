@@ -21,7 +21,7 @@ For sixty-five agencies, years missing from the hand-built series come from loca
 - **Exchanges of gunfire:** a person who dies in one counts unless an official finding rules the death a suicide. Suicides with no police gunfire are left out.
 - **Custody and vehicle deaths** are left out.
 
-**How each year was searched.** Several ways: full-text searches pairing kill phrases with the agency's name, headline searches, and stories about grand jury or district attorney rulings. Each window runs to January 15 of the next year. Every case and every exclusion is logged with its article and database ID. Where the paper printed its own list, running count, or year-end figure, the reconstruction is checked against it.
+**How each year was searched.** Several ways: full-text searches pairing kill phrases with the agency's name, headline searches, and stories about grand jury or district attorney rulings. Each window runs to January 15 of the next year. Every case and every exclusion is logged with its article and database ID. Where the paper printed its own list, running count, or year-end figure, the reconstruction is checked against it. The channels, query templates, and the instructions the AI assistant worked from are in [`docs/search_protocol.md`](../../docs/search_protocol.md).
 
 **Limits.** The method depends on finding every story, so it can undercount, especially where the archive is thin; read the case-by-case years as floors. Chicago and Los Angeles are different: their newspaper years are department counts the papers printed, not case-by-case rebuilds.
 
