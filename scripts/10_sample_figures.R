@@ -96,6 +96,7 @@ SHR_FIRST    <- 1976L       # first SHR year in the panel
 SHR_LAST     <- 2024L
 N_LABEL      <- 4           # largest departments labeled on the map and scatter
 N_LARGE      <- 10          # Fig 3 title: the largest vs. the rest
+N_EXTREME    <- 6           # scatter: also label the agencies farthest from no change
 PSEUDO_SIGMA <- 0.02        # pseudo-log axis: linear below ~0.02 per 100k, so zeros show
 RATE_BREAKS  <- c(0, 0.05, 0.1, 0.2, 0.5, 1, 2)
 FIG_WIDTH    <- 6.5
@@ -210,7 +211,7 @@ p_map <- plot_usmap(regions = "states", exclude = c("AK", "HI"),
   geom_label(data = map_labels, aes(x = x + dx, y = y + dy, label = str_remove(short, ", [A-Z]{2}$")),
              size = 2.8, color = "grey20", fill = "white", linewidth = 0, label.padding = unit(1, "pt")) +
   scale_fill_manual(values = map_fills, drop = FALSE,
-                    name = "Deaths per resident, 2015–25 vs. before 1995") +
+                    name = "Deaths per 100,000 residents, 2015–25 vs. before 1995") +
   scale_shape_manual(values = c("Certainty (500,000+)" = 21, "Sampled" = 24), name = NULL) +
   scale_size_area(max_size = 9, breaks = c(1e5, 5e5, 1e6, 4e6),
                   labels = c("100,000", "500,000", "1 million", "4 million"),
@@ -224,7 +225,7 @@ p_map <- plot_usmap(regions = "states", exclude = c("AK", "HI"),
          nrow(agencies), n_cert, n_samp, num_word(n_strata)), 70),
        subtitle = str_wrap(sprintf(paste0(
          "Of these, %d have at least five years in each era and %s have too few years before 1995. ",
-         "Fill gives each agency's change in deaths per resident (exact Poisson test, p < .05). ",
+         "Fill gives each agency's change in deaths per 100,000 residents (exact Poisson test, p < .05). ",
          "Markers sit at each agency's location in the Law Enforcement Agency Identifiers Crosswalk (LEAIC), so a city and its county overlap."),
          nrow(entered), num_word(nrow(agencies) - nrow(entered))), 100)) +
   theme(plot.title = element_text(face = "bold", size = 11),
@@ -249,7 +250,7 @@ key_pts <- imap_dfr(KEY_ROWS, \(labs_, i) {
 p_key <- ggplot(key_pts, aes(x, y)) +
   geom_point(aes(fill = direction), shape = 21, size = 3.5, color = "grey15", stroke = 0.3) +
   geom_text(aes(x = x + 0.15, label = direction), hjust = 0, size = 8 / .pt) +
-  annotate("text", x = FIG_WIDTH / 2, y = -0.3, label = "Deaths per resident, 2015–25 vs. before 1995",
+  annotate("text", x = FIG_WIDTH / 2, y = -0.3, label = "Deaths per 100,000 residents, 2015–25 vs. before 1995",
            size = 8 / .pt) +
   scale_fill_manual(values = map_fills, guide = "none") +
   scale_x_continuous(limits = c(0, FIG_WIDTH), expand = c(0, 0)) +
@@ -285,9 +286,9 @@ stopifnot(nrow(hom_est) == 2, n_distinct(hom_est$agencies) == 1)
 est_plot <- bind_rows(main, hom_est) |>
   mutate(estimand_lab = if_else(estimand == "pooled", "Pooled ratio", "Typical-agency ratio"),
          measure_lab = case_when(measure == "count" ~ "Deaths a year",
-                                 measure == "rate" ~ "Deaths per resident",
+                                 measure == "rate" ~ "Deaths per 100,000 residents",
                                  measure == "per homicide" ~ "Deaths per SHR murder victim*"),
-         measure_lab = factor(measure_lab, levels = c("Deaths a year", "Deaths per resident",
+         measure_lab = factor(measure_lab, levels = c("Deaths a year", "Deaths per 100,000 residents",
                                                       "Deaths per SHR murder victim*"))) |>
   arrange(estimand_lab, measure_lab) |>
   mutate(row = fct_rev(fct_inorder(paste(estimand_lab, measure_lab, sep = "\n"))),
@@ -330,7 +331,12 @@ save_both(p_est, "fig2_estimates", height = 4.6, ms_height = 3.6)
 scatter <- informative |>
   mutate(below = rate_recent < rate_early,
          rank = min_rank(desc(pop_recent)),
-         large = rank <= N_LARGE)
+         large = rank <= N_LARGE,
+         # Distance from the no-change line on the plotted (pseudo-log) scale, so the
+         # labeled extremes are the points that look farthest from the diagonal
+         off_diag = abs(asinh(rate_recent / (2 * PSEUDO_SIGMA)) - asinh(rate_early / (2 * PSEUDO_SIGMA))),
+         labeled = rank <= N_LABEL | min_rank(desc(off_diag)) <= N_EXTREME |
+           rate_early == max(rate_early) | rate_recent == min(rate_recent))
 n_large_down <- sum(scatter$large & scatter$below)
 n_rest <- sum(!scatter$large)
 n_rest_up <- sum(!scatter$large & scatter$rate_recent > scatter$rate_early)
@@ -340,7 +346,7 @@ rate_lims <- c(0, max(c(scatter$rate_early, scatter$rate_recent)) * 1.1)
 
 p_scatter <- ggplot(scatter, aes(rate_early, rate_recent)) +
   geom_abline(slope = 1, intercept = 0, color = "grey60", linetype = "22") +
-  annotate("text", x = 1.3, y = 1.3, label = "No change", angle = 45, vjust = -0.6,
+  annotate("text", x = 0.012, y = 0.012, label = "No change", angle = 45, vjust = -0.6,
            size = 3, color = "grey45") +
   annotate("text", x = 0.03, y = 1.3, label = "Higher now", hjust = 0, size = 3.2,
            color = direction_colors[["More now"]], fontface = "bold") +
@@ -348,9 +354,10 @@ p_scatter <- ggplot(scatter, aes(rate_early, rate_recent)) +
            color = direction_colors[["Fewer now"]], fontface = "bold") +
   geom_point(aes(size = pop_recent, fill = large), shape = 21, color = "grey15",
              stroke = 0.3, alpha = 0.85) +
-  geom_text_repel(data = scatter |> filter(rank <= N_LABEL),
-                  aes(label = str_remove(short, ", [A-Z]{2}$")), size = 2.9, color = "grey20",
-                  min.segment.length = 0, box.padding = 0.6, seed = 1) +
+  geom_text_repel(data = scatter |> filter(labeled),
+                  aes(label = str_remove(short, ", [A-Z]{2}$")), size = 2.6, color = "grey20",
+                  min.segment.length = 0, box.padding = 0.6, point.padding = 0.4,
+                  max.overlaps = Inf, seed = 1) +
   scale_fill_manual(values = c(`TRUE` = "grey25", `FALSE` = newspaper_color),
                     labels = c(`TRUE` = sprintf("%d largest", N_LARGE), `FALSE` = "Others"),
                     breaks = c("TRUE", "FALSE"), name = NULL) +
@@ -363,13 +370,13 @@ p_scatter <- ggplot(scatter, aes(rate_early, rate_recent)) +
   guides(fill = guide_legend(override.aes = list(size = 3.5))) +
   labs(x = "Deaths per 100,000 a year, before 1995", y = "Deaths per 100,000 a year, 2015–25",
        title = str_wrap(sprintf(paste0(
-         "%s of the %d largest departments have lower rates per resident than before 1995; ",
+         "%s of the %d largest departments have lower death rates than before 1995; ",
          "%d of the other %d have higher rates (point estimates)"), str_to_sentence(num_word(n_large_down)), N_LARGE, n_rest_up, n_rest), 60),
        subtitle = str_wrap(paste0(
          "One point per agency, sized by population served. Departments with high rates before 1995 ",
          "mostly fell and those with low rates mostly rose. Part of that pattern would appear by chance ",
          "alone when early counts are small (regression to the mean), although ", n_rate_detect, " of the ",
-         nrow(scatter), " agencies show a statistically detectable change per resident. Axes are log-like ",
+         nrow(scatter), " agencies show a statistically detectable change in deaths per 100,000 residents. Axes are log-like ",
          "above 0.05 and linear near zero, so agencies with no deaths in an era sit on the axis."), 92)) +
   theme_project() +
   theme(plot.title.position = "plot", plot.subtitle = element_text(size = 9),
@@ -390,26 +397,36 @@ n_dir <- count(dumbbell, direction, .drop = FALSE) |> deframe()
 p_dumbbell <- ggplot(dumbbell, aes(y = short)) +
   geom_segment(aes(x = rate_early, xend = rate_recent, yend = short, color = direction),
                linewidth = 1.2, alpha = 0.35) +
-  geom_point(aes(x = rate_early), color = "grey55", size = 2.4) +
-  geom_point(aes(x = rate_recent, color = direction), size = 2.4) +
+  # The early ring is drawn last and unfilled, so where the eras nearly coincide the
+  # recent dot shows through it and the two never read as identical gray dots
+  geom_point(aes(x = rate_recent, color = direction, shape = "2015–25"), size = 2.4) +
+  geom_point(aes(x = rate_early, shape = "Before 1995"), color = "grey20", fill = NA,
+             size = 2.6, stroke = 0.7) +
   scale_color_manual(values = direction_colors, name = NULL, drop = FALSE) +
+  scale_shape_manual(values = c("Before 1995" = 21, "2015–25" = 16), name = NULL,
+                     breaks = c("Before 1995", "2015–25")) +
+  guides(shape = guide_legend(order = 1, override.aes = list(color = "grey20", size = 2.6)),
+         color = guide_legend(order = 2, override.aes = list(shape = 16))) +
   scale_x_continuous(trans = scales::pseudo_log_trans(sigma = PSEUDO_SIGMA),
-                     breaks = RATE_BREAKS, expand = expansion(mult = c(0.02, 0.1))) +
+                     breaks = RATE_BREAKS, expand = expansion(mult = c(0.04, 0.1))) +
   scale_y_discrete(expand = expansion(add = 0.6)) +
   facet_grid(rows = vars(design), scales = "free_y", space = "free_y") +
   labs(x = "Deaths per 100,000 residents a year (log-like scale; zero at left)", y = NULL,
        title = str_wrap(sprintf(paste0(
-         "Per resident, %d of the %d agencies kill clearly fewer people than before 1995, ",
+         "Per 100,000 residents, %d of the %d agencies kill clearly fewer people than before 1995, ",
          "%d clearly more"), n_dir[["Fewer now"]], nrow(dumbbell), n_dir[["More now"]]), 62),
        subtitle = str_wrap(sprintf(paste0(
-         "Grey dot: before 1995; colored dot: 2015–25. The other %d show no statistically ",
-         "detectable change (exact Poisson test, p < .05). Population is the SHR median for ",
+         "Open circle: before 1995; filled dot: 2015–25, colored by the direction of change. ",
+         "The other %d (gray) show no statistically detectable change (exact Poisson test, p < .05); ",
+         "some have long bars because they recorded few deaths in either era, which a test of ",
+         "counts cannot tell apart from chance. Population is the SHR median for ",
          "1985–94 and 2015–24 (LEAIC 2012 where the SHR has none)."),
          n_dir[["About the same"]]), 95)) +
   theme_project(base_size = 10) +
   theme(plot.title.position = "plot", panel.grid.major.y = element_blank(),
         plot.subtitle = element_text(size = 9), legend.position = "top",
-        legend.justification = "left", strip.text.y = element_text(angle = 270))
+        legend.justification = "left", legend.box = "vertical", legend.box.just = "left",
+        legend.spacing.y = unit(0, "pt"), strip.text.y = element_text(angle = 270))
 
 # One column of 52 rows is too tall for a manuscript page, so the paper's
 # version puts the certainty and sampled agencies side by side
@@ -419,7 +436,7 @@ p_dumbbell_ms <- p_dumbbell +
   # Half-width panels have room for fewer ticks
   scale_x_continuous(trans = scales::pseudo_log_trans(sigma = PSEUDO_SIGMA),
                      breaks = c(0, 0.1, 0.5, 2), labels = c("0", "0.1", "0.5", "2"),
-                     expand = expansion(mult = c(0.02, 0.1))) +
+                     expand = expansion(mult = c(0.04, 0.1))) +
   labs(x = "Deaths per 100,000 residents a year (log-like scale)") +
   theme(strip.text = element_text(size = 9, hjust = 0), panel.spacing.x = unit(10, "pt"))
 save_both(p_dumbbell, "fig4_then_vs_now", height = 1.8 + 0.17 * nrow(dumbbell),
@@ -675,9 +692,9 @@ rob <- estimates |>
          run_lab = fct_rev(factor(run_lab, levels = unique(run_lab[order(match(run, run_order))]))),
          estimand_lab = if_else(estimand == "pooled", "Pooled ratio", "Typical-agency ratio"),
          measure_lab = case_when(measure == "count" ~ "Deaths a year",
-                                 measure == "rate" ~ "Deaths per resident",
+                                 measure == "rate" ~ "Deaths per 100,000 residents",
                                  measure == "per homicide" ~ "Deaths per homicide"),
-         measure_lab = factor(measure_lab, c("Deaths a year", "Deaths per resident",
+         measure_lab = factor(measure_lab, c("Deaths a year", "Deaths per 100,000 residents",
                                              "Deaths per homicide")))
 stopifnot(!anyNA(rob$measure_lab),
           all(str_detect(tail(run_order, n_post_hoc), "not pre-registered")))
@@ -689,7 +706,7 @@ p_rob <- ggplot(rob, aes(est, run_lab, color = measure_lab)) +
   geom_point(size = 2, position = position_dodge(width = 0.6)) +
   facet_wrap(~estimand_lab) +
   scale_color_manual(values = c("Deaths a year" = "grey25",
-                                "Deaths per resident" = source_colors[["Hand-built (Nix)"]],
+                                "Deaths per 100,000 residents" = source_colors[["Hand-built (Nix)"]],
                                 "Deaths per homicide" = newspaper_color),
                      name = NULL) +
   scale_x_continuous(trans = "log", breaks = c(0.5, 0.75, 1, 1.5, 2, 3),
