@@ -49,7 +49,7 @@ Each run records the R and package versions it used in [`output/session_info.txt
 | `data/` | Raw inputs (where redistributable), crosswalks, and the newspaper reconstructions |
 | `output/` | The panel, tables, and figures |
 | `tools/` | MPV fetcher and the historical-source search tools |
-| [`docs/`](docs/) | [Results](docs/results.md), the [full panel](docs/full_panel.md) (source comparison, coverage, caveats), and [sources](docs/sources.md) |
+| [`docs/`](docs/) | [Results](docs/results.md), the [full panel](docs/full_panel.md) (source comparison, coverage, caveats), [sources](docs/sources.md), and the [newspaper search protocol](docs/search_protocol.md) (query templates and AI-assistance instructions) |
 | [`NEWS.md`](NEWS.md) | Dated updates |
 
 ## Citation
